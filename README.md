@@ -341,8 +341,8 @@ Markdown that GitHub draws, ready to paste into a PR, issue, or discussion:
 ```
 
 Labels use the words support or product would use. Class and method names go
-in a list under the picture. Anything odd the picture shows, like an email that
-promises the wrong date, gets called out in at most three bullets.
+in a list under the picture. Any potential smell gets highlighted, like an
+email that promises the wrong date.
 
 ## Contributing
 
