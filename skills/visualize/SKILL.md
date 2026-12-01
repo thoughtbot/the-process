@@ -1,7 +1,7 @@
 ---
 name: visualize
 description: Draw how part of the code behaves, or how a change affects it, as one picture product and engineering can both read. Use when asked to sketch, draw, diagram, map out, or lay out rules, hand-offs, or stages, or to show someone who doesn't read code how something works or what a branch changes.
-argument-hint: "[a question, like \"how does sign-up work?\" or \"how does this branch change billing?\"]"
+argument-hint: '[a question, like "how does sign-up work?" or "how does this branch change billing?"]'
 ---
 
 # Visualize
@@ -58,7 +58,7 @@ One picture. A change gets the same technique twice, before and after, or one pi
 
 Reply in this shape, and nothing more:
 
-````
+```
 {One line: the technique, and what in the code made it the right shape.}
 
 {the picture}
@@ -72,6 +72,6 @@ Reply in this shape, and nothing more:
 **In the code:**
 
 - `{path}:{line}`: {what lives there, by its code name}
-````
+```
 
 The reader came for the picture. Everything after it is short, and code names appear only under **In the code**.

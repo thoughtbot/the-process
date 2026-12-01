@@ -12,12 +12,12 @@ For answers that are mostly "when this and this, then that." A Markdown table: G
 
 ## Example
 
-| Order total | Member? | Shipping to   | Shipping cost | Shopper sees                  |
-| ----------- | ------- | ------------- | ------------- | ----------------------------- |
-| any         | any     | outside US    | $25           | "International shipping: $25" |
-| $50 or more | any     | US            | free          | "Free shipping!"              |
-| under $50   | yes     | US            | free          | "Free shipping for members"   |
-| under $50   | no      | US            | $6            | "Free shipping over $50"      |
+| Order total | Member? | Shipping to | Shipping cost | Shopper sees                  |
+| ----------- | ------- | ----------- | ------------- | ----------------------------- |
+| any         | any     | outside US  | $25           | "International shipping: $25" |
+| $50 or more | any     | US          | free          | "Free shipping!"              |
+| under $50   | yes     | US          | free          | "Free shipping for members"   |
+| under $50   | no      | US          | $6            | "Free shipping over $50"      |
 
 ## Mistakes
 

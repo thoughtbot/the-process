@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: '```mermaid'
+pattern: "```mermaid"
 match: not_contains
 ---
