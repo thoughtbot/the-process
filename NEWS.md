@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+- New `/visualize` skill: ask how something works, or how a branch changes it,
+  and get one picture that engineering and product can both read. It picks a
+  decision table, sequence diagram, or state diagram, and replies with Markdown
+  that GitHub draws. More techniques will follow, per
+  [discussion #92](https://github.com/thoughtbot/the-process/discussions/92).
 - The plugin is now `the-process`, and the project is The Process. The skills
   stopped being Rails-specific in 2.0.0; the name catches up. Skills are invoked
   as `/the-process:<skill>`, so `/rails-consultant:slice` is now
