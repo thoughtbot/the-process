@@ -58,6 +58,8 @@ of **new sessions** when building out a feature from start to finish.
      understanding of the business logic.
    - Use [`/trace`][36] to see what an existing flow actually does before you
      change it.
+   - Use [`/visualize`][44] to draw how a flow works for someone who doesn't
+     read code, such as product or support.
 1. First, use [`/slice`][2] to come up with the simplest possible thing to ship
    that adds value.
    - Use [`/understand`][25] and/or [`/eli5`][28] to reinforce your
@@ -322,6 +324,26 @@ help reinforce your understanding.
 
 Use [`/eli5`][29] if you have no familiarity with the subject matter.
 
+### Visualize
+
+[`/visualize`][45] answers a question about how something works, or how a
+branch changes it, with one picture engineering and product can both read. It
+reads the code, picks the technique that fits its shape, and replies with
+Markdown that GitHub draws, ready to paste into a PR, issue, or discussion:
+
+- A decision table when the answer is mostly conditions
+- A sequence diagram when it's mostly hand-offs between people or systems
+- A state diagram when it's one record moving between statuses
+
+```
+/visualize what happens when a card is declined?
+/visualize how does this branch change sign-up?
+```
+
+Labels use the words support or product would use. Class and method names go
+in a list under the picture. Anything odd the picture shows, like an email that
+promises the wrong date, gets called out in at most three bullets.
+
 ## Contributing
 
 See the [CONTRIBUTING][] document.
@@ -395,3 +417,5 @@ We are [available for hire][hire].
 [40]: https://code.claude.com/docs/en/plugin-evals
 [42]: https://github.com/stevepolitodesign/skills/discussions/71
 [43]: skills/risk-score/SKILL.md
+[44]: #visualize
+[45]: skills/visualize/SKILL.md
