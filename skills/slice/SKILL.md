@@ -87,6 +87,10 @@ Build it a section at a time, from their answers. After each round, show the lin
    - _"What gets worse if we don't build this?"_ That's the outcome.
 2. **Acceptance criteria**, one round per 2 to 4 behaviors. For each behavior that survived step 3: _"If this worked, what would you see?"_ Turn the answer into one Given / when / then line, by the rules in step 5. Then ask whether there's anything else they'd check before calling it done, and run the cut test on whatever they add.
 
+Each round ends the turn. Ask, show only the lines you've built so far, and stop. Don't guess the answers to fill in the rest, and don't paste the full SPEC in the same message as a question. A criterion you wrote without asking is one they have to catch in review, which is the draft-and-edit loop this replaces.
+
+**The criteria round is never skipped.** Even when you think you know what they'd see, ask. Before going to step 5, check: every criterion you're about to write comes from an answer they gave to "what would you see?" If one doesn't, you're still in step 4. Ask about that behavior and end the turn.
+
 You write the title, the summary sentence, and `## Where to look` yourself; those come from the recon, and the user reviews them in step 5.
 
 ### 5. Show the SPEC before saving it
