@@ -5,7 +5,9 @@
   makes a move when it cuts the files the feature touches rather than when it
   scores 80, and writes tests that pin today's behavior before refactoring code
   that has none, per
-  [#96](https://github.com/thoughtbot/the-process/issues/96).
+  [#96](https://github.com/thoughtbot/the-process/issues/96). When it refactors,
+  the refactor opens as its own draft PR and the feature PR stacks on it, so
+  neither is too big to review.
 - `/ship` is now `/build-slice`. Claude Code has its own `/ship`, and it
   refuses to load a personal or project skill with that name, per
   [#90](https://github.com/thoughtbot/the-process/issues/90).
