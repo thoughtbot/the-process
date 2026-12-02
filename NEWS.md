@@ -1,13 +1,15 @@
 ## [Unreleased]
 
+- `/ship` posts the review findings it leaves for you (domains, conventions,
+  fidelity) as line notes on the PR. Before, they got at most a mention in
+  one terminal line, per
+  [#97](https://github.com/thoughtbot/the-process/issues/97).
 - `/understand` no longer offers suggested replies or answer buttons, even when
   the app asks for them. The user's own answer is the point, per
   [#89](https://github.com/thoughtbot/the-process/issues/89).
-
 - `/slice` acceptance criteria stick to what a user sees and does. No more
   "each criterion is covered by a passing test", and no column or class
   names, per [#81](https://github.com/thoughtbot/the-process/issues/81).
-
 - `/pr --auto` writes a shorter description: one paragraph on why and a
   before-and-after picture from `/visualize`, inside a collapsed `<details>`
   block whose summary names the model. Nothing about testing. Screenshots and

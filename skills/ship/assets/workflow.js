@@ -248,6 +248,12 @@ if (target.lines > 1500) {
 
 const LENSES = ['defects', 'spec-fidelity', 'conventions', 'domains', 'compatibility']
 
+const NOTE = {
+  type: 'object',
+  properties: { path: { type: 'string' }, line: { type: 'number' }, body: { type: 'string' } },
+  required: ['path', 'line', 'body'],
+}
+
 const FINDINGS = {
   type: 'object',
   properties: {
@@ -315,9 +321,12 @@ const reviewed = await agent(
   'Conventions, Domains and Fidelity for the human; those are judgment calls the ' +
   'author gets to make. Apply one at a time and stop on any fix that turns out bigger ' +
   'than its finding described. Say in `report` which you applied and which you left.\n\n' +
-  'Each entry in `left` gets posted on the PR for whoever owns it. Write it as one ' +
-  'short plain-English sentence a non-programmer could follow: the decision, not ' +
-  'the code. No file paths, no finding numbers.\n\n' +
+  'Each entry in `left` becomes a line note on the PR, at its `path` and `line` — the ' +
+  'finding\'s own locator, a line this diff adds. For a finding with several ' +
+  'locators, pick the one in the diff. Write `body` as the finding: its claim, the ' +
+  'other places it cites, and the change you\'d make, in plain words. Keep the ' +
+  'concept\'s name — "a Subscription spread across three files" is the finding, ' +
+  '"consider refactoring" is not. No finding numbers.\n\n' +
   'Run the suite after and report `suiteGreen` honestly. ' + COMMIT + ' ' + AFTERWARD + '\n\n' +
   'Roster:\n' + JSON.stringify(roster, null, 2),
   { label: 'review:synthesize', phase: 'Review', schema: {
@@ -325,7 +334,7 @@ const reviewed = await agent(
     properties: {
       report: { type: 'string' },
       applied: { type: 'array', items: { type: 'string' } },
-      left: { type: 'array', items: { type: 'string' } },
+      left: { type: 'array', items: NOTE },
       suiteGreen: { type: 'boolean' },
       ...AFTERWARD_FIELDS,
     },
@@ -396,18 +405,19 @@ if (verified) {
 
 phase('Open')
 
-const NOTE = {
-  type: 'object',
-  properties: { path: { type: 'string' }, line: { type: 'number' }, body: { type: 'string' } },
-  required: ['path', 'line', 'body'],
-}
-
 const opened = await agent(
   'Invoke the `pr` skill with `--auto` and follow its Autonomous mode. The SPEC this ' +
   'branch builds is ' + SPEC + '.\n\n' +
   'Its "Have it checked" step needs a subagent, and you have no tool for spawning ' +
   'one. Skip that step only; a fresh agent checks your work after you.\n\n' +
   'Post the line notes `/pr --auto` calls for. Post no other comment on the PR.\n\n' +
+  (sofar.reviewLeft.length
+    ? 'The review left these findings for the author. Each is one more line note, in ' +
+      'the same review and the same voice, signed like the rest. Keep what each ' +
+      'claims and where; reword only for voice. If one\'s line isn\'t in the diff, ' +
+      'move it to the nearest line that is:\n' +
+      JSON.stringify(sofar.reviewLeft, null, 2) + '\n\n'
+    : '') +
   ARTIFACTS + ' They are not the uncommitted changes the skill stops for, and not a ' +
   'risk to report. Anything else uncommitted still stops you.\n\n' +
   'Return what you sent in `title`, `body` and `notes` whether or not the PR opened, ' +
