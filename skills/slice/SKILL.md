@@ -23,7 +23,7 @@ Arguments start with `--auto`? Nobody will answer. Read [Autonomous mode](#auton
 5. Paste the assembled SPEC in a message for review. This is the skill's only approval gate.
 6. Write the approved draft to `docs/specs/<slug>.md` and tell the user the path.
 
-The user makes the decisions; you ask the questions that make them easy. Don't draft ahead of their answers: no full SPEC appears until step 5, and by then every line in it came from something they said.
+The user makes the decisions; you ask the questions that make them easy. Don't draft ahead of their answers: no full SPEC appears until step 5, and by then its job story and every criterion came from something they said.
 
 **The gate is the SPEC text, and it is the only gate.** Never end a turn with a prose recap of the slice and "confirm and I'll write the SPEC" — that asks the user to approve something they haven't read, which is the whole problem. If you're about to send that message, send the draft instead. And before writing the file, check one thing: the exact text you're about to write appeared in an earlier message and the user said yes to it. If it didn't, you're in step 5, not step 6.
 
