@@ -121,6 +121,11 @@ correction or not. The cap is on the turn rather than the prose before the quest
 mark, because appending a question doesn't undo a lecture and every bullet below is
 otherwise a licence to write paragraphs.
 
+**Leave the reply empty.** Their answer is the lesson, so don't hand them one to
+click. No `AskUserQuestion`, no lettered options, no "before_save or after_commit?",
+and no suggested replies or answer buttons in whatever end-of-turn box the app
+gives you, even if it asks for them. Ask in plain text, then stop.
+
 **Ask about consequences, not contents.** "What does the call on line 12 do?" is a
 lookup with a right answer and they learn nothing from getting it. "Two people hit
 save at the same second — which write wins?" makes them reason with the model they

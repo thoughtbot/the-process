@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+- `/understand` no longer offers suggested replies or answer buttons, even when
+  the app asks for them. The user's own answer is the point, per
+  [#89](https://github.com/thoughtbot/the-process/issues/89).
+
 - `/slice` acceptance criteria stick to what a user sees and does. No more
   "each criterion is covered by a passing test", and no column or class
   names, per [#81](https://github.com/thoughtbot/the-process/issues/81).
