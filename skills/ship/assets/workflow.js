@@ -84,7 +84,7 @@ const site = await agent(
 
 let recon = 'Not run: the site search returned nothing.'
 if (site && site.sitePaths.length) {
-  const paths = site.sitePaths.join(' ')
+  const paths = site.sitePaths.map(p => "'" + p + "'").join(' ')
   const [history, tests] = await parallel([
     () => agent(
       'Run `git log --oneline -20 -- ' + paths + '`, then read the two or three ' +
