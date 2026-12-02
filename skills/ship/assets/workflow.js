@@ -323,7 +323,9 @@ const reviewed = await agent(
   'than its finding described. Say in `report` which you applied and which you left.\n\n' +
   'Each entry in `left` becomes a line note on the PR, at its `path` and `line` — the ' +
   'finding\'s own locator, a line this diff adds. For a finding with several ' +
-  'locators, pick the one in the diff. Write `body` as the finding: its claim, the ' +
+  'locators, pick the one in the diff. Copy that line\'s text into `code`, verbatim: ' +
+  'later steps still commit, so `line` can drift, and `code` is how the note finds ' +
+  'its line again. Write `body` as the finding: its claim, the ' +
   'other places it cites, and the change you\'d make, in plain words. Keep the ' +
   'concept\'s name — "a Subscription spread across three files" is the finding, ' +
   '"consider refactoring" is not. No finding numbers.\n\n' +
@@ -334,7 +336,11 @@ const reviewed = await agent(
     properties: {
       report: { type: 'string' },
       applied: { type: 'array', items: { type: 'string' } },
-      left: { type: 'array', items: NOTE },
+      left: { type: 'array', items: {
+        ...NOTE,
+        properties: { ...NOTE.properties, code: { type: 'string' } },
+        required: [...NOTE.required, 'code'],
+      } },
       suiteGreen: { type: 'boolean' },
       ...AFTERWARD_FIELDS,
     },
@@ -415,8 +421,10 @@ const opened = await agent(
     ? 'The review left these findings for the author. Each is one more line note, in ' +
       'the same review and the same voice, signed like the rest. Keep what each ' +
       'claims and where, and the other files it cites: those are its evidence, so ' +
-      'they stay despite the no-code-names rule. Reword only for voice. If one\'s line isn\'t in the diff, ' +
-      'move it to the nearest line that is:\n' +
+      'they stay despite the no-code-names rule. Reword only for voice. Steps after ' +
+      'the review committed, so `line` may be stale: find each `code` in its file ' +
+      'now and post on the line where it sits. Gone or not in the diff? Use the ' +
+      'nearest line that is. Leave `code` out of the note:\n' +
       JSON.stringify(sofar.reviewLeft, null, 2) + '\n\n'
     : '') +
   ARTIFACTS + ' They are not the uncommitted changes the skill stops for, and not a ' +
