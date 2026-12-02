@@ -18,11 +18,14 @@ Arguments start with `--auto`? Nobody will answer. Read [Autonomous mode](#auton
 
 1. Capture the raw idea in the user's words.
 2. Recon the codebase with subagents. Wait for them; the interview depends on what they find.
-3. Run the interview to cut scope.
-4. Fill in the SPEC template and paste the whole thing in a message for review. This is the skill's only approval gate.
-5. Write the approved draft to `docs/specs/<slug>.md` and tell the user the path.
+3. Interview the user so they cut the scope.
+4. Build the SPEC with the user, one section at a time.
+5. Paste the assembled SPEC in a message for review. This is the skill's only approval gate.
+6. Write the approved draft to `docs/specs/<slug>.md` and tell the user the path.
 
-**The gate is the SPEC text, and it is the only gate.** Never end a turn with a prose recap of the slice and "confirm and I'll write the SPEC" — that asks the user to approve something they haven't read, which is the whole problem. If you're about to send that message, send the draft instead. And before writing the file, check one thing: the exact text you're about to write appeared in an earlier message and the user said yes to it. If it didn't, you're in step 4, not step 5.
+The user makes the decisions; you ask the questions that make them easy. Don't draft ahead of their answers: no full SPEC appears until step 5, and by then every line in it came from something they said.
+
+**The gate is the SPEC text, and it is the only gate.** Never end a turn with a prose recap of the slice and "confirm and I'll write the SPEC" — that asks the user to approve something they haven't read, which is the whole problem. If you're about to send that message, send the draft instead. And before writing the file, check one thing: the exact text you're about to write appeared in an earlier message and the user said yes to it. If it didn't, you're in step 5, not step 6.
 
 ### 1. Capture the raw idea
 
@@ -50,33 +53,45 @@ Then give the user 3 to 5 lines on what you found: what already exists, the clos
 
 No repo, or no subagents available? Do a timeboxed grep and skim yourself, or say plainly that you're cutting scope without knowing what already exists, which is the weaker version of this.
 
-### 3. The interview
+### 3. The interview: the user cuts scope
 
 If the idea already arrives slice-sized, say so and go straight to step 4. The rounds below are for ideas that need cutting.
 
-Rounds of 2 to 4 questions. One at a time is a slog; twelve at once is a survey.
+Rounds of 2 to 4 questions. One at a time is a slog; twelve at once is a survey. Use `AskUserQuestion` when the choices are genuinely enumerable, plain questions otherwise.
 
-**Lead with a cut.** "Should we include search?" makes the user do the work, and they'll say yes. Instead: _"I'm cutting search. With a dozen records the user can scan the list. Push back if that's wrong."_ A proposed cut is easy to accept and easy to reject, so it moves fast, and whatever they defend tells you what actually matters. Use `AskUserQuestion` when the choices are genuinely enumerable, plain questions otherwise.
+**Ask, don't decide.** Every cut is the user's. Don't announce "I'm cutting search"; ask the question that makes the cut obvious: _"With a dozen records on the page, would anyone miss search on day one?"_ An open question gets a real answer. "Should we include search?" gets a yes, so never ask whether to keep something. Ask what breaks without it.
 
-**Defend the cuts you propose.** If they ask why, answer it rather than restating the cut. A cut you can't answer for wasn't grounded in the recon, so withdraw it.
+**Spend the recon in the question.** You did the reading so the questions could be specific. _"The customers page already exports CSV through `<the file you found>`. Would invoices going out the same way be enough for your accountant?"_ Name the file so they can check it.
 
-**Spend the recon.** You did the reading so the cuts could be specific, so use it. _"I'm not building an exporter. The reports page already renders CSV at `<the file you found>`, and this can go through the same path"_ is a cut the user can verify. Name the file. Vague cuts get argued about; grounded ones get accepted in one line.
+**Ask the cut test out loud.** For each behavior still standing: _"If we shipped without {behavior}, could you still {outcome}?"_ A yes is their cut. Nothing earns an acceptance criterion until it has survived that question. Guardrails are exempt.
 
-**One test for everything.** For each behavior still standing: cut it, and does the slice still deliver the job story's outcome? If yes, cut it. Nothing earns an acceptance criterion until it has survived that question out loud. Guardrails are exempt.
+**If they ask what you'd do, answer.** Give your pick and the one reason from the recon behind it, then hand the decision back. Don't make it for them.
 
-**Know when you're at the floor.** Two rounds with no new cuts means you're there: removing one more thing would break the demo or leave the user with nothing new. Past that you're negotiating trivia, and the remaining scope is the user's to defend rather than yours to keep whittling. Say which cut you considered and rejected, and why. They can overrule you.
+**Know when you're at the floor.** Two rounds where they keep everything means you're there. Say so and move on. The remaining scope is theirs to defend, not yours to keep whittling.
 
-There is no checkpoint at the end of the interview. The moment you're at the floor, go on to step 4 in the same turn and draft the SPEC.
+There is no checkpoint at the end of the interview. The moment you're at the floor, go on to step 4 in the same turn.
 
-**Guardrails.** Three things survive however thin the slice gets: anything that risks data loss or corruption, authorization boundaries that would expose other people's data, and whatever makes the slice demo-able. Each becomes an acceptance criterion even though it would pass the cut test, which is why they're listed separately. Deferring one is a decision rather than a cut, so say it plainly and record it under `## Owed`. It isn't gone, it's owed.
+**Guardrails.** Three things survive however thin the slice gets: anything that risks data loss or corruption, authorization boundaries that would expose other people's data, and whatever makes the slice demo-able. If their answers leave one out, ask about it directly. Each becomes an acceptance criterion even though it would pass the cut test. Deferring one is a decision rather than a cut, so say it plainly and record it under `## Owed`. It isn't gone, it's owed.
 
-**If it won't cut, change the axis.** A feature that resists slicing is usually being cut in the wrong direction. Cut by workflow step, by user, or by input, not by layer and not by a "phase one" that ships nothing. The tell is a slice nobody can exercise end to end without you narrating it for them. Change the axis instead of thinning it further. And if the user says the axis is wrong, that outranks every cut on the table: start the rounds over on their axis rather than defending the cuts you've already made. The recon still holds unless the new axis points somewhere it didn't reach. Second axis change, draft on the axis you have.
+**If it won't cut, ask about a different axis.** A feature that resists slicing is usually being cut in the wrong direction. When every answer is "we need all of it", ask along another axis: by workflow step (_"What's the first thing you do with these?"_), by user (_"Who needs this first?"_), or by input. Never by layer, and never a "phase one" that ships nothing. If the user picks the axis, start the rounds over on it. Second axis change, carry on with the axis you have.
 
-### 4. Show the SPEC before saving it
+### 4. Build the SPEC with the user
 
-Read `assets/spec-template.md` now, before you write anything else. Reading it at save time instead is how this step turns into a freehand summary.
+Read `assets/spec-template.md` now, before you write anything else.
 
-Fill it in, then paste the filled-in file into the message. Not a description of it, not the job story and a sentence about the slice: the file, every section, acceptance criteria included, worded the way it will be worded on disk. The wording of a criterion _is_ the scope boundary, so the text under review has to be the real text. If your message has no acceptance criteria in it, you skipped this step.
+Build it a section at a time, from their answers. After each round, show the lines you wrote from what they said, worded the way they'll be on disk, so a correction costs one reply now instead of a rewrite later.
+
+1. **Job story**, one round of three questions:
+   - _"When does this come up? Walk me through the last time."_ That's the situation.
+   - _"What's the problem in that moment?"_ That's the motivation. If they name a UI ("an export button"), ask what it would get them.
+   - _"What gets worse if we don't build this?"_ That's the outcome.
+2. **Acceptance criteria**, one round per 2 to 4 behaviors. For each behavior that survived step 3: _"If this worked, what would you see?"_ Turn the answer into one Given / when / then line, by the rules in step 5. Then ask whether there's anything else they'd check before calling it done, and run the cut test on whatever they add.
+
+You write the title, the summary sentence, and `## Where to look` yourself; those come from the recon, and the user reviews them in step 5.
+
+### 5. Show the SPEC before saving it
+
+Assemble the sections you built together, add the ones you write yourself, then paste the filled-in file into the message. Not a description of it, not the job story and a sentence about the slice: the file, every section, acceptance criteria included, worded the way it will be worded on disk. The wording of a criterion _is_ the scope boundary, so the text under review has to be the real text. If your message has no acceptance criteria in it, you skipped this step.
 
 The message looks like this, and nothing is on disk when you send it:
 
@@ -87,8 +102,8 @@ Here's the SPEC I'd save to `docs/specs/{slug}.md`. Nothing written yet.
 {the filled-in template, in full}
 ```
 
-**What I cut:**
-- {cut} — {they pushed back / passed without comment}
+**What you cut:**
+- {cut} — {the answer that cut it}
 - ...
 
 Say the word and I'll save it.
@@ -110,17 +125,17 @@ One criterion per observable behavior, usually three to six. One means you spec'
 
 Replace every `{placeholder}`. Nothing in braces survives into the finished file, and a section with nothing to carry gets deleted rather than padded.
 
-Mark which cuts they pushed back on and which passed without comment, because a silent round isn't agreement. The SPEC won't carry the cut list, so this message is the only place the user sees what's out while they can still object. Make it a real list rather than a summary.
+Tie each cut to the answer that made it, in a few of their words, so they can spot one you read too much into. The SPEC won't carry the cut list, so this message is the only place the user sees what's out while they can still object. Make it a real list rather than a summary.
 
 Then stop. Don't write the file in the same turn as the playback, whatever their last message implied. Scope pushback sends you back to step 3. Wording pushback is cheaper: fix the draft and show it again in full, because a diff of a file they haven't seen on disk is harder to read than the file.
 
-### 5. Write the file
+### 6. Write the file
 
 Write to `docs/specs/<slug>.md` at the repo root (`git rev-parse --show-toplevel`), with a short kebab-case slug (`invoice-csv-export`, not `export-invoices-as-csv-file-v1`). Create the directory if it doesn't exist. If the file already exists, read it: same feature, ask whether to replace it or revise it in place; different feature, pick a different slug. Never auto-suffix, because `/multi-lens-review` finds SPECs by slug and can't tell two near-identical ones apart. Then tell the user the path.
 
-Write the draft they approved, unchanged. Anything you improve between approval and write is unreviewed, and the point of step 4 was that the file matches what they signed off on. If you spot a problem, show the corrected draft and get the nod again.
+Write the draft they approved, unchanged. Anything you improve between approval and write is unreviewed, and the point of step 5 was that the file matches what they signed off on. If you spot a problem, show the corrected draft and get the nod again.
 
-If you can't point to the message where you showed them this text, don't write the file. Go do step 4.
+If you can't point to the message where you showed them this text, don't write the file. Go do step 5.
 
 ## Autonomous mode
 
