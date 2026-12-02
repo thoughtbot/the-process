@@ -1,5 +1,5 @@
 ---
-description: A sprawling invoice export idea in an app that already exports customers to CSV, so the skill opens its interview by proposing cuts and pointing at the customer CSV export to reuse, and writes no SPEC yet.
+description: A sprawling invoice export idea in an app that already exports customers to CSV, so the skill opens its interview with open questions that let the user cut parts, points at the customer CSV export to reuse, and writes no SPEC yet.
 max_turns: 80
 timeout_seconds: 1800
 allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash, Write]

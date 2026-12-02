@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+- `/slice` is a guided interview. It asks what you'd lose without each part
+  and lets you make the cuts, then builds the SPEC with you a section at a
+  time: job story first, then one acceptance criterion per answer to "what
+  would you see?" `/slice --auto` is unchanged, per
+  [discussion #86](https://github.com/thoughtbot/the-process/discussions/86).
 - `/ship` posts the review findings it leaves for you (domains, conventions,
   fidelity) as line notes on the PR. Before, they got at most a mention in
   one terminal line, per

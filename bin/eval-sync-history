@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+
+# Replace the skill text recorded in eval history files with the current
+# skills/<name>/SKILL.md. A replay case resumes a saved conversation, and
+# that conversation holds the skill text from when it was recorded, so
+# skill edits never reach it until this runs.
+#
+# Usage:
+#   bin/eval-sync-history evals/slice/*/history.jsonl
+
+import json
+import re
+import sys
+
+HEADER = re.compile(r"^Base directory for this skill: \S*/skills/([\w-]+)\n\n")
+ARGS = re.compile(r"^The feature, if the user passed one: `(.*)`$", re.M)
+
+if len(sys.argv) < 2:
+    sys.exit("Usage: bin/eval-sync-history <history.jsonl>...")
+
+for path in sys.argv[1:]:
+    lines = open(path).read().splitlines()
+    synced = 0
+    for i, line in enumerate(lines):
+        entry = json.loads(line)
+        content = entry.get("message", {}).get("content")
+        if not isinstance(content, list):
+            continue
+        for part in content:
+            text = part.get("text", "")
+            header = HEADER.match(text)
+            if not header:
+                continue
+            skill = open(f"skills/{header.group(1)}/SKILL.md").read()
+            body = skill.split("---\n", 2)[2].lstrip("\n")
+            args = ARGS.search(text)
+            if args:
+                body = body.replace("$ARGUMENTS", args.group(1))
+            part["text"] = header.group(0) + body
+            synced += 1
+        lines[i] = json.dumps(entry, ensure_ascii=False, separators=(",", ":"))
+    open(path, "w").write("\n".join(lines) + "\n")
+    print(f"{path}: synced {synced} skill message(s)")
