@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+- `/pr --auto` writes a shorter description: one paragraph on why and a
+  before-and-after picture from `/visualize`, inside a collapsed `<details>`
+  block whose summary names the model. Nothing about testing. Screenshots and
+  the issue link stay outside the block, per
+  [discussion #83](https://github.com/thoughtbot/the-process/discussions/83).
 - New `/visualize` skill: ask how something works, or how a branch changes it,
   and get one picture that engineering and product can both read. It picks a
   decision table, sequence diagram, or state diagram, and replies with Markdown
