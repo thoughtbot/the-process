@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+- `/slice` acceptance criteria stick to what a user sees and does. No more
+  "each criterion is covered by a passing test", and no column or class
+  names, per [#81](https://github.com/thoughtbot/the-process/issues/81).
+
 - `/pr --auto` writes a shorter description: one paragraph on why and a
   before-and-after picture from `/visualize`, inside a collapsed `<details>`
   block whose summary names the model. Nothing about testing. Screenshots and
