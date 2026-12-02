@@ -176,7 +176,9 @@ if (justified.length) {
     'Where the report says the code a move touches is not covered, first write tests ' +
     'that pin what it does today, and commit them on their own. They pass before the ' +
     'move and after it, unchanged. A test that only passes once the code changes is ' +
-    'the feature, not preparation — stop there.\n\n' + COMMIT + '\n\n' + AFTERWARD,
+    'the feature, not preparation — stop there.\n\n' + COMMIT + '\n\n' +
+    'Return `git rev-parse HEAD` after your last commit in `headSha`: the refactor ' +
+    'opens as its own PR, cut at that commit.\n\n' + AFTERWARD,
     { label: 'prepare:refactor', phase: 'Prepare', schema: {
       type: 'object',
       properties: {
@@ -185,6 +187,7 @@ if (justified.length) {
         nothingProposed: { type: 'boolean' },
         movesMade: { type: 'array', items: { type: 'string' } },
         stopReason: { type: 'string' },
+        headSha: { type: 'string' },
         suiteGreen: { type: 'boolean' },
         ...AFTERWARD_FIELDS,
       },
@@ -207,6 +210,7 @@ if (justified.length) {
     return halt('Prepare', 'the refactor was not made: ' + (made.stopReason || 'no reason given'))
   } else {
     sofar.preparatoryMoves = made.movesMade || justified.map(m => m.move)
+    sofar.preparatorySha = made.headSha || null
   }
 } else {
   log('The preparatory pass found no move that shrinks the feature\'s diff — going straight to the feature')
@@ -598,9 +602,54 @@ if (verified) {
 
 phase('Open')
 
+// A refactor and the feature it made room for, in one PR, is too big to review.
+// The refactor goes up first, and the feature PR stacks on it.
+let prepPr = null
+if (sofar.preparatorySha) {
+  prepPr = await agent(
+    'This branch starts with a behavior-preserving refactor that ends at commit ' +
+    sofar.preparatorySha + '. Everything after it is the feature. Open the refactor ' +
+    'as its own draft PR, so the feature PR can stack on it.\n\n' +
+    'Note the current branch. Create a branch named after it with `-prep` on the end, ' +
+    'at ' + sofar.preparatorySha + ', and check it out. Invoke the `pr` skill with ' +
+    '`--auto` and follow its Autonomous mode; it pushes and opens the PR against the ' +
+    'repo\'s default branch. Its "Have it checked" step needs a subagent you do not ' +
+    'have: skip that step only. Then check the original branch back out, whatever ' +
+    'happened.\n\n' +
+    'The PR changes no behavior, so its description says what it makes room for: ' +
+    'the SPEC is ' + SPEC + '. No issue link; the feature PR closes the issue.\n\n' +
+    ARTIFACTS + ' They are not the uncommitted changes the skill stops for.\n\n' +
+    'Return the branch in `branch`, and the PR URL in `prUrl` or why it did not open ' +
+    'in `notOpenedReason`.',
+    { label: 'open:prep', phase: 'Open', schema: {
+      type: 'object',
+      properties: {
+        branch: { type: 'string' },
+        prUrl: { type: 'string' },
+        notOpenedReason: { type: 'string' },
+      },
+      required: ['branch'],
+    } }
+  )
+  if (prepPr && prepPr.prUrl) {
+    sofar.preparatoryPrUrl = prepPr.prUrl
+  } else {
+    log('The refactor PR did not open (' + ((prepPr && prepPr.notOpenedReason) || 'agent ' +
+        'returned nothing') + ') — opening refactor and feature as one PR')
+    if (prepPr) sofar.strayBranch = prepPr.branch
+    prepPr = null
+  }
+}
+
 const opened = await agent(
   'Invoke the `pr` skill with `--auto` and follow its Autonomous mode. The SPEC this ' +
   'branch builds is ' + SPEC + '.\n\n' +
+  (prepPr
+    ? 'This branch stacks on ' + prepPr.branch + ', the refactor that made room for ' +
+      'it, already open as ' + prepPr.prUrl + '. Pass ' + prepPr.branch + ' as the ' +
+      'skill\'s base branch, so this PR shows only the feature, and put "Depends on ' +
+      prepPr.prUrl + '" on its own line above the issue link.\n\n'
+    : '') +
   'Its "Have it checked" step needs a subagent, and you have no tool for spawning ' +
   'one. Skip that step only; a fresh agent checks your work after you.\n\n' +
   'Post the line notes `/pr --auto` calls for. Post no other comment on the PR.\n\n' +

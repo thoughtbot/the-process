@@ -56,7 +56,8 @@ Needs you: nobody ran the app. 2 screenshots in tmp/ship/, not on the PR.
 ```
 
 - **Draft PR** — `prUrl`. None means it never opened: say so with
-  `notOpenedReason`.
+  `notOpenedReason`. With a `preparatoryPrUrl`, list it first as the
+  refactor PR, and say the feature PR stacks on it, so it merges first.
 - **Built** — the SPEC's criteria that got built, one line. Add any in
   `criteriaUnbuilt` as "not built: …".
 - **Checked** — `suiteGreen` first; false means the branch is red, whatever
@@ -65,7 +66,8 @@ Needs you: nobody ran the app. 2 screenshots in tmp/ship/, not on the PR.
 - **Needs you** — only what applies, comma-separated: a red suite, unbuilt
   criteria, `reviewLeft` findings (how many, and that they're line notes on
   the PR), `lensesUnchecked`, an app nobody drove,
-  `screenshots` to attach (local paths; nothing uploads them yet), and a
+  `screenshots` to attach (local paths; nothing uploads them yet), a
+  `strayBranch` to delete, and a
   description nobody checked (`checkChanges` is null). Nothing applies? "Needs
   you: nothing."
 
@@ -135,7 +137,8 @@ Six places, mostly because nobody is watching the run:
   PR with them still untracked.
 - `/pr --auto` checks its own description with a subagent. A workflow agent
   can't spawn one, so the script runs that check as its own agent, after the PR
-  is open, and the check edits the PR in place.
+  is open, and the check edits the PR in place. Only the feature PR gets it;
+  the refactor PR goes out unchecked.
 - `/multi-lens-review` refuses to apply findings unasked. Overridden for what it files under
   Defects and Compatibility — the two that cost something the moment this ships,
   which is why its own synthesis sorts them first. Conventions, domains and
@@ -174,6 +177,24 @@ change, and no rename that reaches past the diff. The unchanged tests cover
 the first.
 
 A red suite before Tidy skips it. A red suite after would prove nothing.
+
+## Two PRs when it refactors
+
+A refactor plus the feature it made room for is too much for one review. When
+`Prepare` made a move, `Open` cuts a `-prep` branch at its last commit and opens
+that as its own draft PR. The feature PR stacks on it:
+
+```
+main <-- feature-prep    refactor only, no behavior change
+           <-- feature   the SPEC, "Depends on" the refactor PR
+```
+
+Merge the refactor PR first. GitHub points the feature PR at `main` once the
+`-prep` branch is deleted. If you squash-merge, the feature branch still holds
+the original refactor commits, so rebase it onto `main` before merging.
+
+If the refactor PR fails to open, the run says so and opens one PR with both.
+The `-prep` branch may already be pushed; `strayBranch` names it.
 
 ## Where it stops
 

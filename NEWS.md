@@ -5,7 +5,9 @@
   makes a move when it cuts the files the feature touches rather than when it
   scores 80, and writes tests that pin today's behavior before refactoring code
   that has none, per
-  [#96](https://github.com/thoughtbot/the-process/issues/96).
+  [#96](https://github.com/thoughtbot/the-process/issues/96). When it refactors,
+  the refactor opens as its own draft PR and the feature PR stacks on it, so
+  neither is too big to review.
 - `/eli5` is gone. Use `/plain-english`, which also fires on "eli5" or
   "explain like I'm 5", per
   [#109](https://github.com/thoughtbot/the-process/issues/109).
