@@ -133,11 +133,11 @@ Workflow`. `/ask-claude` needs `"WebFetch(domain:code.claude.com)"
 - `bin/eval-compare <baseline> <new>` lists the cases whose score dropped,
   and exits 1 if any dropped by more than 0.34.
 - Cases that scored 1.0 on the Opus 5.5 baseline are tagged `regression`.
+  `--tag regression` runs only those.
 - A case with `history_file` replays a recorded conversation, and that
   conversation holds the skill text from when it was recorded. After editing a
   skill, run `bin/eval-sync-history evals/<skill>/*/history.jsonl`, or the case
   keeps testing the old text.
-  `--tag regression` runs only those.
 - Cases with a `scaffold.sh` need `--scaffold`. The `/pr` cases also need
   `--allow-tools Bash Write Edit Agent`.
 
