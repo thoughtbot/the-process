@@ -167,7 +167,7 @@ earns a note and the rule against inventing rationale.
 - **One paragraph, the why.** Write it for someone who uses the product
   but never reads the code, like the support lead. What prompted the
   change, then what it changes for them in a sentence. No file paths,
-  commit SHAs, code names, or jargon; those belong in the notes. Wrap at 72.
+  commit SHAs, code names, or jargon; those belong in the notes.
   - Bad: "Adds a PDF format to `InvoicesController#show` (a3e96d0)."
   - Good: "Support resends old invoices by hand a few times a week, so
     now customers can download them as PDFs."
@@ -182,6 +182,9 @@ earns a note and the rule against inventing rationale.
   "Worth asking about", or "In the code" in the body. A branch that changes
   no behavior, like a copy fix or a version bump, gets no picture.
 - **Write the body and notes in thoughtbot's voice.** See [Voice](#voice).
+- **One line per paragraph.** Don't wrap the body or the notes at 72.
+  GitHub shows every line break in a PR description or comment, so
+  wrapped text comes out ragged.
 - **Notes go on the lines.** Each risk, tradeoff, or open question becomes an
   inline comment on the line it's about, starting `**Risk:**`,
   `**Tradeoff:**`, or `**Open question:**`. Most branches get two to four;
@@ -250,9 +253,7 @@ After
 A note:
 
 ````markdown
-**Risk:** We charge the card before we record the payment, so if
-recording it fails, the customer has paid and their invoice still says
-unpaid. We might want to record the payment first.
+**Risk:** We charge the card before we record the payment, so if recording it fails, the customer has paid and their invoice still says unpaid. We might want to record the payment first.
 
 ```mermaid
 sequenceDiagram
@@ -312,10 +313,7 @@ The body:
   `this [discussion][1]`, then `[1]: https://...`.
 
 ```markdown
-Prior to this, support resent old invoices by hand a few times a week.
-Now customers can download any past invoice as a PDF, so we can stop
-resending them. For the time being, invoices from before 2020 aren't
-included.
+Prior to this, support resent old invoices by hand a few times a week. Now customers can download any past invoice as a PDF, so we can stop resending them. For the time being, invoices from before 2020 aren't included.
 ```
 
 The notes, like a teammate's review comment:
