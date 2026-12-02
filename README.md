@@ -236,10 +236,10 @@ everything it wrote into a collapsed block named for the model, the way
 [Simon Willison does][willison]: one plain-English paragraph on why, then a
 before-and-after picture drawn the `/visualize` way. Nothing about what was
 tested; that's assumed. Risks, tradeoffs, and open questions go up as inline
-comments on the lines they're about, each with a plain-English version in the
-style of `/eli5`: an everyday analogy, and an ASCII drawing when the order of
-events is the point. You write your own opener above the block before marking
-it ready. Off GitHub, it replies with the title, body, and notes instead.
+comments on the lines they're about, in plain English, with a picture of their
+own when the concern has a shape. You write your own opener above the block
+before marking it ready. Off GitHub, it replies with the title, body, and notes
+instead.
 
 [willison]: https://simonwillison.net/2026/Nov/9/details-summary/
 

@@ -167,7 +167,7 @@ earns a note and the rule against inventing rationale.
 - **One paragraph, the why.** Write it for someone who uses the product
   but never reads the code, like the support lead. What prompted the
   change, then what it changes for them in a sentence. No file paths,
-  commit SHAs, code names, or jargon; those belong in the notes. Wrap at 72.
+  commit SHAs, code names, or jargon; those belong in the notes.
   - Bad: "Adds a PDF format to `InvoicesController#show` (a3e96d0)."
   - Good: "Support resends old invoices by hand a few times a week, so
     now customers can download them as PDFs."
@@ -182,21 +182,26 @@ earns a note and the rule against inventing rationale.
   "Worth asking about", or "In the code" in the body. A branch that changes
   no behavior, like a copy fix or a version bump, gets no picture.
 - **Write the body and notes in thoughtbot's voice.** See [Voice](#voice).
+- **One line per paragraph.** Don't wrap the body or the notes at 72.
+  GitHub shows every line break in a PR description or comment, so
+  wrapped text comes out ragged.
 - **Notes go on the lines.** Each risk, tradeoff, or open question becomes an
   inline comment on the line it's about, starting `**Risk:**`,
-  `**Tradeoff:**`, or `**Open question:**`. One to two sentences, for the
-  engineer. Most branches get two to four; a typo fix gets none.
-- **Then say each note plainly.** A short paragraph under it for someone
-  who's never read code, written the way `/eli5` explains (steps 3 and 4 of
-  `../eli5/SKILL.md`): what happens to a person, then one everyday analogy.
-  No code names or programmer words like job or callback. When order or
-  flow is the point, add a small drawing in a code block, under 60
-  characters wide, since GitHub's comment column is narrow. The body's
-  picture doesn't count; a note shows up on its own. Real values
-  from the branch only; no drawing beats an invented one. Read that
-  skill, don't run it; it sends out agents, and this is a paragraph.
-  Where the two disagree, this bullet wins: no drawing unless order
-  matters, and no real name after the plain version.
+  `**Tradeoff:**`, or `**Open question:**`. Most branches get two to four;
+  a typo fix gets none.
+- **Say each note once, plainly.** The engineer sees the code right above
+  the comment, so the note doesn't name it. Write for someone who's never
+  read code: what happens to a person, and why. No code names, no
+  programmer words like job or callback, and no analogy.
+- **Draw it when it has a shape.** A note about when something happens,
+  like a charge that retries, a reminder that stops, or an order that
+  skips a step, gets one picture under it, the way `/visualize` draws:
+  step 3 of `../visualize/SKILL.md` picks the technique, then read only
+  that technique's reference. Read it, don't run it; this is one
+  picture, not its whole reply. Keep it small, since GitHub's comment
+  column is narrow. The body's picture doesn't count; a note shows up
+  on its own. Real values from the branch only; no picture beats an
+  invented one. A missing test or a naming choice gets none.
 - **Sign what you wrote.** The block's `<summary>` and every note name the
   model that wrote them. See [Attribution](#attribution).
 - **A PR template goes inside the block**, in place of the paragraph: keep
@@ -216,9 +221,9 @@ earns a note and the rule against inventing rationale.
   diff doesn't back, a reason the commits, SPEC, and diff never give, a
   risk you missed, any note that would still be true with the diff hidden,
   a picture that disagrees with the code, anything about testing in the
-  body, and anything in the body or a note's plain paragraph a
-  non-technical reader would trip on. Skip wording. Fix once. An analogy
-  or drawing that's wrong gets fixed, not cut.
+  body, and anything in the body or a note a non-technical reader would
+  trip on. Skip wording. Fix once. A picture that's wrong gets fixed, not
+  cut.
 - **Title** as in step 3.
 
 The default body. Keep the blank lines around the block's contents;
@@ -248,18 +253,15 @@ After
 A note:
 
 ````markdown
-**Risk:** We charge the card before saving the `Payment`, so a failed
-save leaves a charge with no record. We might want to save it first.
+**Risk:** We charge the card before we record the payment, so if recording it fails, the customer has paid and their invoice still says unpaid. We might want to record the payment first.
 
-The customer pays, but their invoice still says unpaid, and support
-has nothing to look up. It's a cashier who runs your card and then
-drops the receipt in the bin.
-
-```
-card charged $40 --> saving the payment fails
-                          |
-                          v
-     invoice still "unpaid", no payment on file
+```mermaid
+sequenceDiagram
+    Customer->>Shop: Pays $40 invoice
+    Shop->>Card processor: Charge $40
+    Card processor-->>Shop: Charged
+    Note over Shop: Recording the payment fails
+    Shop-->>Customer: Invoice still "unpaid"
 ```
 
 _Claude Opus 5.5 (claude-opus-5-5)_
@@ -311,24 +313,19 @@ The body:
   `this [discussion][1]`, then `[1]: https://...`.
 
 ```markdown
-Prior to this, support resent old invoices by hand a few times a week.
-Now customers can download any past invoice as a PDF, so we can stop
-resending them. For the time being, invoices from before 2020 aren't
-included.
+Prior to this, support resent old invoices by hand a few times a week. Now customers can download any past invoice as a PDF, so we can stop resending them. For the time being, invoices from before 2020 aren't included.
 ```
 
 The notes, like a teammate's review comment:
 
-- **Two sentences, no more.** What we do and why, with "since" or
-  "because". Then a suggestion, not an order: "We might want ...",
-  "This feels like a separate PR." An open question ends on its
-  question instead. Cut detail to fit; the plain
-  paragraph covers who it hurts.
-  "We retry every failed charge, since `rescue` catches all errors. We
-  might want to rescue only `CardDeclined`."
+- **Two sentences, no more.** What happens to a person and why, with
+  "since" or "because". Then a suggestion, not an order: "We might want
+  ...", "This feels like a separate PR." An open question ends on its
+  question instead. Cut detail to fit.
+  "We charge a declined card again every hour, since we retry on any
+  error. We might want to stop once the bank says it's declined."
 - **Ask with a case**, when a case makes the question: "What happens if
-  we pass an empty cart?", then the call that shows it, with real
-  values, in a code block. The block doesn't count as a sentence.
+  someone checks out with an empty cart?" Real values, no code.
 - **Say when it can wait**, only when the branch backs it: "That's OK
   for now, since nothing calls it yet."
 
@@ -352,7 +349,7 @@ Inline notes go up as one review, so the PR gets one notification, not ten:
 gh api repos/{owner}/{repo}/pulls/<n>/reviews --input review.json
 # {"event": "COMMENT", "commit_id": "<head sha>", "comments": [
 #   {"path": "app/models/order.rb", "line": 4, "side": "RIGHT",
-#    "body": "**Risk:** ...\n\n{plain paragraph}\n\n_Claude Opus 5.5 (claude-opus-5-5)_"}]}
+#    "body": "**Risk:** ...\n\n{picture, if any}\n\n_Claude Opus 5.5 (claude-opus-5-5)_"}]}
 ```
 
 `line` has to be a line in the diff, numbered in the new file.

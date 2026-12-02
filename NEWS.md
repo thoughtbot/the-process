@@ -5,6 +5,11 @@
   block whose summary names the model. Nothing about testing. Screenshots and
   the issue link stay outside the block, per
   [discussion #83](https://github.com/thoughtbot/the-process/discussions/83).
+- `/pr --auto` line notes say each concern once, in plain English, instead of a
+  technical sentence followed by a plain version and an analogy. When a concern
+  has a shape, the note draws it the way `/visualize` would, per
+  [#69](https://github.com/thoughtbot/the-process/issues/69). The description
+  and notes no longer wrap at 72, since GitHub shows every line break.
 - New `/visualize` skill: ask how something works, or how a branch changes it,
   and get one picture that engineering and product can both read. It picks a
   decision table, sequence diagram, or state diagram, and replies with Markdown
