@@ -108,16 +108,25 @@ object in a trenchcoat." So the script spawns the five itself, each told to read
 one `agents/*.md` fragment and nothing else. The prompts stay in the review
 skill; the script only owns the dispatch.
 
-`/preparatory-refactor` loses its recon fan-out the same way, and takes the
-fallback its own SKILL.md already sanctions — a timeboxed skim. Weaker, and the
-report says so rather than letting a skim read as a sweep.
+`/preparatory-refactor` would lose its three searches the same way and fall back
+to a skim. So the script runs them too: where the feature lands first, then
+recent commits there and the tests that cover it, side by side. The identify
+agent gets their reports and still reads the site files itself.
 
 ## Where it deviates from the skills
 
-Three places, each because nobody is watching the run:
+Six places, mostly because nobody is watching the run:
 
 - `/preparatory-refactor` identifies and refuses to edit. Kept — a second agent
   makes the move, so the one proposing it isn't the one defending it.
+- `/preparatory-refactor` drops moves it scores under 80. Overridden; the score
+  landed between 80 and 90 on every move in testing, so the cutoff picked moves
+  at random. A move is made when it cuts the files the feature touches, or turns
+  scattered edits into one function's body.
+- `/preparatory-refactor` counts a move that needs a new test as the feature.
+  Narrowed; where the code a move touches has no tests, the refactor agent first
+  writes tests that pin what it does today and commits them alone. A test that
+  only passes once the code changes is still the feature.
 - `/implement-with-tdd` says leave everything uncommitted. Overridden; every step
   commits through `/commit`, because the next one diffs against what the last one
   left, and `Open` never saw the sessions that wrote the code. The commit
