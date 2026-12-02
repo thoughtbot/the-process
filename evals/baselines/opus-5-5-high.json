@@ -187,7 +187,7 @@
       "costUsd": 0.6
     },
     {
-      "name": "pr-auto-eli5-notes",
+      "name": "pr-auto-plain-notes",
       "skill": "pr",
       "score": 0.9583,
       "delta": 0.6667,
