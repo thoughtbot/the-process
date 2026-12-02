@@ -414,7 +414,8 @@ const opened = await agent(
   (sofar.reviewLeft.length
     ? 'The review left these findings for the author. Each is one more line note, in ' +
       'the same review and the same voice, signed like the rest. Keep what each ' +
-      'claims and where; reword only for voice. If one\'s line isn\'t in the diff, ' +
+      'claims and where, and the other files it cites: those are its evidence, so ' +
+      'they stay despite the no-code-names rule. Reword only for voice. If one\'s line isn\'t in the diff, ' +
       'move it to the nearest line that is:\n' +
       JSON.stringify(sofar.reviewLeft, null, 2) + '\n\n'
     : '') +
@@ -463,6 +464,12 @@ const checked = await agent(
   'like `_Claude Opus 5.5 (claude-opus-5-5)_`, and keeps the shape the others have: ' +
   'one plain paragraph a non-technical reader can follow, no code names, no ' +
   'analogy, and a picture only when the concern has a shape.\n\n' +
+  (sofar.reviewLeft.length
+    ? 'One exception: notes carrying the review\'s findings, below, keep the other ' +
+      'files they cite. Those paths are the evidence; a finding that says "copied in ' +
+      'three places" without naming them can\'t be checked.\n' +
+      JSON.stringify(sofar.reviewLeft, null, 2) + '\n\n'
+    : '') +
   (opened.prUrl
     ? 'Fix each one on ' + opened.prUrl + ' itself: the body with `gh pr edit ' +
       '--body-file`, a wrong note by editing that review comment, a missed risk as a ' +
