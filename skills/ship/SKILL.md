@@ -63,7 +63,8 @@ Needs you: nobody ran the app. 2 screenshots in tmp/ship/, not on the PR.
   else the run says. Then how `verified` checked the criteria outside the
   tests, or that nobody did.
 - **Needs you** — only what applies, comma-separated: a red suite, unbuilt
-  criteria, `reviewLeft` findings, `lensesUnchecked`, an app nobody drove,
+  criteria, `reviewLeft` findings (how many, and that they're line notes on
+  the PR), `lensesUnchecked`, an app nobody drove,
   `screenshots` to attach (local paths; nothing uploads them yet), and a
   description nobody checked (`checkChanges` is null). Nothing applies? "Needs
   you: nothing."
@@ -129,7 +130,7 @@ Three places, each because nobody is watching the run:
 - `/multi-lens-review` refuses to apply findings unasked. Overridden for what it files under
   Defects and Compatibility — the two that cost something the moment this ships,
   which is why its own synthesis sorts them first. Conventions, domains and
-  fidelity are judgment calls, so they stay in the report for you.
+  fidelity are judgment calls, so they go on the PR as line notes for you.
 
 The gate is the heading, not the score. Confidence would be the wrong axis: the
 review skill sorts defects by consequence precisely because a confidence-95
