@@ -149,25 +149,38 @@ Reply with the PR URL.
 ## Autonomous mode
 
 Only when the arguments start with `--auto`. Nobody is there: a human finds
-the draft PR later, rewrites the description, and marks it ready. Without
-`--auto`, ignore this section.
+the draft PR later, writes their own opener above yours, and marks it ready.
+Without `--auto`, ignore this section.
 
-You write the description, since nobody else will. It does
-`/diff-explainer`'s job as a PR: the why, not the what. Read its steps 3 and 4
-(`../diff-explainer/SKILL.md`) for what earns a note and the rule against
-inventing rationale. Short beats thorough; a reviewer skims a long PR.
+You write the description, since nobody else will. All of it goes in a
+collapsed `<details>` block whose `<summary>` names the model, so a reader
+can tell your words from a person's at a glance. Inside: one paragraph on
+why, then a picture of the behavior before and after. The diff already
+shows what changed; the paragraph says what the diff can't. Read
+`/diff-explainer`'s steps 3 and 4 (`../diff-explainer/SKILL.md`) for what
+earns a note and the rule against inventing rationale.
 
 - **Recon as in step 1.** Uncommitted changes or on the base branch: stop, and
   make the reply say why.
 - **Gather the why.** Commit bodies, then a SPEC the branch adds or names,
   then the diff. A reason none of them state is "not recorded", never a guess.
-- **Body: plain English.** Write it for someone who uses the product but
-  never reads the code, like the support lead. What changed for the people
-  using it, and why. No file paths, commit SHAs, code names, or jargon;
-  those belong in the notes. Wrap at 72.
+- **One paragraph, the why.** Write it for someone who uses the product
+  but never reads the code, like the support lead. What prompted the
+  change, then what it changes for them in a sentence. No file paths,
+  commit SHAs, code names, or jargon; those belong in the notes. Wrap at 72.
   - Bad: "Adds a PDF format to `InvoicesController#show` (a3e96d0)."
-  - Good: "Support resends old invoices by hand a few times a week. Now
-    customers can download them as PDFs."
+  - Good: "Support resends old invoices by hand a few times a week, so
+    now customers can download them as PDFs."
+- **Nothing about testing.** Don't say what was tested, checked, or
+  verified, or that tests pass. The reader assumes it.
+- **Draw the before and after.** Read `../visualize/SKILL.md` and follow
+  its steps 2 to 4 for this branch: one technique, drawn twice, from
+  `git diff <base>...HEAD`. A plain `Before` line above the first, `After`
+  above the second, not headings. Draw what the code does, not the happy
+  path: a risk your notes flag that a person would see goes in the After
+  picture too. Skip its reply shape: no technique line,
+  "Worth asking about", or "In the code" in the body. A branch that changes
+  no behavior, like a copy fix or a version bump, gets no picture.
 - **Write the body and notes in thoughtbot's voice.** See [Voice](#voice).
 - **Notes go on the lines.** Each risk, tradeoff, or open question becomes an
   inline comment on the line it's about, starting `**Risk:**`,
@@ -178,49 +191,59 @@ inventing rationale. Short beats thorough; a reviewer skims a long PR.
   `../eli5/SKILL.md`): what happens to a person, then one everyday analogy.
   No code names or programmer words like job or callback. When order or
   flow is the point, add a small drawing in a code block, under 60
-  characters wide, since GitHub's comment column is narrow. Real values
+  characters wide, since GitHub's comment column is narrow. The body's
+  picture doesn't count; a note shows up on its own. Real values
   from the branch only; no drawing beats an invented one. Read that
   skill, don't run it; it sends out agents, and this is a paragraph.
   Where the two disagree, this bullet wins: no drawing unless order
   matters, and no real name after the plain version.
-- **Sign what you wrote.** The body and every note end with a line naming
-  the model that wrote them, so a reader can tell AI text from a human's.
-  See [Attribution](#attribution).
-- **House style sets the shape.** A PR template replaces the default body
-  below: keep its headings in order, fill each under these rules, and
-  delete its instruction comments (`<!-- -->`). Tick a box only when the
-  branch backs it. A section nothing on the branch speaks to gets "Not
-  recorded." No template: lay it out like recent merged PRs. Neither: use
-  the default.
-- **Link the issue** recon found, on its own line: `Closes #42`
-  (`owner/repo#42` for another repo), where the template or recent PRs put
-  it, else last before the attribution line. `Refs #42` instead when the
-  commits or SPEC say the branch does only part of it. None found: no line.
+- **Sign what you wrote.** The block's `<summary>` and every note name the
+  model that wrote them. See [Attribution](#attribution).
+- **A PR template goes inside the block**, in place of the paragraph: keep
+  its headings in order, a sentence or two under each, and delete its
+  instruction comments (`<!-- -->`). Tick a box only when the branch backs
+  it. A section nothing on the branch speaks to gets "Not recorded." The
+  pictures go in the section about why or what changed, else the first.
+- **Link the issue** recon found, on its own line below the block, so it
+  shows without expanding: `Closes #42` (`owner/repo#42` for another repo).
+  `Refs #42` instead when the commits or SPEC say the branch does only part
+  of it. None found: no line.
 - **Screenshots only when passed in.** `--screenshots` takes image URLs the
-  caller already hosted. Embed each one; don't take, upload, or commit any
-  yourself. None passed: no screenshots section.
+  caller already hosted. Embed each one above the block; a person took
+  them. Don't take, upload, or commit any yourself.
 - **Have it checked.** One fresh subagent gets the body, the notes, and the
   base branch, and reads the commits and diff itself. Ask for: claims the
   diff doesn't back, a reason the commits, SPEC, and diff never give, a
   risk you missed, any note that would still be true with the diff hidden,
-  and anything in the body or a note's plain paragraph a non-technical
-  reader would trip on. Skip wording. Fix once. An analogy or drawing
-  that's wrong gets fixed, not cut.
+  a picture that disagrees with the code, anything about testing in the
+  body, and anything in the body or a note's plain paragraph a
+  non-technical reader would trip on. Skip wording. Fix once. An analogy
+  or drawing that's wrong gets fixed, not cut.
 - **Title** as in step 3.
 
-The default body:
+The default body. Keep the blank lines around the block's contents;
+without them GitHub shows the Markdown raw.
 
-````
 ```markdown
-{what changed for the people using it, and why, one to three sentences}
-
 {each --screenshots URL as ![](url). Leave out when none were passed.}
 
-{Closes #N. Leave out when recon found no issue.}
+<details>
+<summary>Written by {model}</summary>
 
-{the attribution line}
+{one paragraph: what prompted the change, and what it changes for people}
+
+Before
+
+{picture}
+
+After
+
+{picture}
+
+</details>
+
+{Closes #N. Leave out when recon found no issue.}
 ```
-````
 
 A note:
 
@@ -248,9 +271,9 @@ Name the model from your system prompt: its name and exact ID, like
 `Claude Opus 5.5 (claude-opus-5-5)`. Don't know it? Write `Claude` alone.
 Never guess a model.
 
-- **Body**, last line, its own paragraph:
-  `_Written by Claude Opus 5.5 (claude-opus-5-5) with /pr --auto. No human
-has edited this yet._`
+- **Body**, the block's summary:
+  `<summary>Written by Claude Opus 5.5 (claude-opus-5-5)</summary>`. No
+  signature line on top of it.
 - **Each note**, its own last line: `_Claude Opus 5.5 (claude-opus-5-5)_`.
   Notes show up one at a time on GitHub, so each one needs it.
 
@@ -281,21 +304,17 @@ The body:
 - **Open with what prompted the change**, not what changed: "Now that
   ...", "Prior to this, ...", "Follow-up to #77.", or the problem in
   one sentence. Pick what fits.
-- **Then what changed**, a sentence or two.
-- **Caveats get their own short paragraph**: "For the time being, ...",
-  "Note that ...".
-- **Short paragraphs.** No headings or bold. Bullets only for a list of
-  rules.
-- **Links go at the bottom**, reference-style: `this [discussion][1]`,
-  then `[1]: https://...`.
+- **Then what changed for people**, in a sentence.
+- **One paragraph, no more.** A caveat that matters gets one sentence at
+  the end: "For the time being, ...". No headings, bold, or bullets.
+- **Links go below the paragraph**, reference-style:
+  `this [discussion][1]`, then `[1]: https://...`.
 
 ```markdown
 Prior to this, support resent old invoices by hand a few times a week.
-
 Now customers can download any past invoice as a PDF, so we can stop
-resending them.
-
-For the time being, invoices from before 2020 aren't included.
+resending them. For the time being, invoices from before 2020 aren't
+included.
 ```
 
 The notes, like a teammate's review comment:
@@ -343,5 +362,6 @@ is the handoff.
 
 The reply: the PR URL, or why it wasn't opened plus the title and body in a
 fenced block. Any notes that didn't get posted go there too, as `path:line`
-bullets with their attribution line, ready to paste. Fence each note with
-`~~~`, so a drawing's ``` doesn't close it early. Then what the check changed, one line each.
+bullets with their attribution line, ready to paste. Fence the body and
+each note with `~~~`, so a picture's ``` doesn't close it early. Then what
+the check changed, one line each.

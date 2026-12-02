@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: '^(?=[^\n]*-->)[^\n]{61,}$'
+pattern: '^(?!\s*\w+\s*--?>>?\s*\w+\s*:)(?=[^\n]*-->)[^\n]{61,}$'
 flags: m
 match: not_contains
 ---
