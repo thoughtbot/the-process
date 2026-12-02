@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+- `/slice` is a guided interview. It asks what you'd lose without each part
+  and lets you make the cuts, then builds the SPEC with you a section at a
+  time: job story first, then one acceptance criterion per answer to "what
+  would you see?" `/slice --auto` is unchanged, per
+  [discussion #86](https://github.com/thoughtbot/the-process/discussions/86).
+
 - `/slice` acceptance criteria stick to what a user sees and does. No more
   "each criterion is covered by a passing test", and no column or class
   names, per [#81](https://github.com/thoughtbot/the-process/issues/81).
