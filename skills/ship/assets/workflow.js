@@ -371,9 +371,9 @@ function measure(label, since) {
     'its output exactly. A script reads these fields, not a person.\n\n' +
     '- `git rev-parse HEAD` into `head`\n' +
     '- `git status --porcelain --untracked-files=no` into `dirty`\n' +
-    '- the project\'s full test suite; `suiteGreen` is whether it passed\n' +
     (since
-      ? '- `git diff --numstat ' + since + ' HEAD` into `numstat`\n' +
+      ? '- the project\'s full test suite; `suiteGreen` is whether it passed\n' +
+        '- `git diff --numstat ' + since + ' HEAD` into `numstat`\n' +
         '- `git diff --name-only ' + target.mergeBase + ' ' + since + '` into `featureFiles`\n'
       : ''),
     { label: label, phase: 'Tidy', schema: {
@@ -385,9 +385,13 @@ function measure(label, since) {
         numstat: { type: 'string' },
         featureFiles: { type: 'string' },
       },
-      required: ['head', 'dirty', 'suiteGreen'],
+      required: ['head', 'dirty'],
     } }
   )
+}
+
+function sha(text) {
+  return (text || '').trim()
 }
 
 function lines(text) {
@@ -416,8 +420,8 @@ async function tidy() {
   }
   const before = await measure('tidy:before')
   if (!before) return { kept: false, skipped: 'the measuring agent returned nothing' }
-  if (!before.suiteGreen || lines(before.dirty).length) {
-    return { kept: false, skipped: 'the tree was red or dirty before tidying' }
+  if (lines(before.dirty).length) {
+    return { kept: false, skipped: 'the tree was dirty before tidying' }
   }
 
   const done = await agent(
@@ -454,8 +458,8 @@ async function tidy() {
   )
   afterward('Tidy', done)
 
-  const after = await measure('tidy:after', before.head)
-  if (after && after.head === before.head && !lines(after.dirty).length) {
+  const after = await measure('tidy:after', sha(before.head))
+  if (after && sha(after.head) === sha(before.head) && !lines(after.dirty).length) {
     return { kept: false, nothingReason: (done && (done.nothingReason || done.report)) || 'the tidy agent returned nothing' }
   }
 
@@ -464,13 +468,13 @@ async function tidy() {
 
   log('Tidy undone: ' + broken)
   const undone = await agent(
-    'Run `git reset --hard ' + before.head + '`, then `git rev-parse HEAD`. Nothing else. ' +
+    'Run `git reset --hard ' + sha(before.head) + '`, then `git rev-parse HEAD`. Nothing else. ' +
     'Return the sha in `head`.',
     { label: 'tidy:revert', phase: 'Tidy', schema: {
       type: 'object', properties: { head: { type: 'string' } }, required: ['head'],
     } }
   )
-  return { kept: false, revertedBecause: broken, stuck: !undone || undone.head !== before.head }
+  return { kept: false, revertedBecause: broken, stuck: !undone || sha(undone.head) !== sha(before.head) }
 }
 
 sofar.tidy = await tidy()
