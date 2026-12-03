@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+- `/ship` takes one readability pass after the review, as its own commit:
+  names, nesting, bare numbers, rules hidden in arithmetic. It may only touch
+  lines the feature added, grow the diff by 5 lines at most, and leave tests
+  alone. The script checks that with `git diff --numstat` and a suite run, and
+  undoes the commit if it doesn't hold. The PR says what happened.
 - `/slice` is a guided interview. It asks what you'd lose without each part
   and lets you make the cuts, then builds the SPEC with you a section at a
   time: job story first, then one acceptance criterion per answer to "what

@@ -9,9 +9,9 @@ argument-hint: "[path to the SPEC /slice wrote]"
 `/slice` gives you a SPEC. This runs the rest of the chain against it:
 
 ```
-Prepare  --> Implement --> Review --> Verify --> Open
-  prep        tdd          5 lenses    real app   draft PR
-  refactor                 + fix       + shots    + check
+Prepare  --> Implement --> Review --> Tidy --> Verify --> Open
+  prep        tdd          5 lenses    names,   real app   draft PR
+  refactor                 + fix       numbers  + shots    + check
 ```
 
 Nobody has to be watching. A person can run it, or something in the cloud can,
@@ -136,6 +136,36 @@ The gate is the heading, not the score. Confidence would be the wrong axis: the
 review skill sorts defects by consequence precisely because a confidence-95
 off-by-one in a log line matters less than a confidence-82 unbounded delete.
 
+## Why Tidy is a step, not a lens
+
+The review reports. Its lenses never edit, and of what they find, only defects
+and compatibility get applied unattended, because those cost something the
+moment this ships. A readability lens would hand the synthesis agent a stack
+of judgment calls to apply with nobody watching, which is the one thing
+`/ship` refuses everywhere else.
+
+So Tidy is its own step with its own commit. One agent rewrites the lines the
+feature added: names, nesting, bare numbers, a rule you can only find by
+tracing arithmetic. "Nothing worth changing" is a fine answer if it says why.
+
+The limits are checked by the script, not by the agent. The agent that made
+the edit is the worst judge of whether it stayed small, same as the session
+that wrote the code is the worst reviewer of it. So the script measures before
+and after with separate agents that only copy command output, and does the
+arithmetic itself:
+
+- every file in `git diff --numstat` is one the feature already touched
+- no test file, so the tests stay the witness that behavior held
+- at most +5 lines net
+- the suite is green and the tree is clean
+
+Break any of those and the commit is reset away, and the reason goes in the
+PR description. Two limits it can't measure stay with the agent: no behavior
+change, and no rename that reaches past the diff. The unchanged tests cover
+the first.
+
+A red suite before Tidy skips it. A red suite after would prove nothing.
+
 ## Where it stops
 
 Every halt carries out every report the run produced, because a halt is where you
@@ -150,6 +180,8 @@ pick the work up by hand and those reports are all you get.
   All three would otherwise produce a clean-looking review of nothing: five agents
   handed an empty file go find something in the neighboring code, and five handed
   2000 lines review the front of it and say nothing about stopping.
+- **Tidy** — only when a tidy commit broke a limit and the reset failed. Any
+  other failure just undoes the tidy and moves on; it was never the feature.
 
 A dead agent halts wherever it dies, and says so as a dead agent — not as a
 finding about your repo.
