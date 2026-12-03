@@ -5,6 +5,7 @@ export const meta = {
     { title: 'Prepare', detail: 'identify a preparatory refactor, then make it' },
     { title: 'Implement', detail: 'drive the SPEC out with TDD' },
     { title: 'Review', detail: 'five lenses in parallel, then synthesize and fix' },
+    { title: 'Tidy', detail: 'one readability pass, undone if it breaks a limit' },
     { title: 'Verify', detail: 'run the real app against the criteria' },
     { title: 'Open', detail: 'open a draft PR, then have it checked' },
   ],
@@ -357,6 +358,127 @@ sofar.reviewLeft = reviewed.left || []
 sofar.lensesUnchecked = dead.map(r => r.lens)
 sofar.suiteGreen = reviewed.suiteGreen
 
+// ------------------------------------------------------------------- Tidy
+
+phase('Tidy')
+
+const TIDY_MAX_GROWTH = 5
+const TEST_PATH = /(^|\/)(spec|specs|test|tests|__tests__)\/|[._-](spec|test)\.\w+$/
+
+function measure(label, since) {
+  return agent(
+    'Change nothing: no edits, no commits, no checkout. Run each command below and copy ' +
+    'its output exactly. A script reads these fields, not a person.\n\n' +
+    '- `git rev-parse HEAD` into `head`\n' +
+    '- `git status --porcelain --untracked-files=no` into `dirty`\n' +
+    '- the project\'s full test suite; `suiteGreen` is whether it passed\n' +
+    (since
+      ? '- `git diff --numstat ' + since + ' HEAD` into `numstat`\n' +
+        '- `git diff --name-only ' + target.mergeBase + ' ' + since + '` into `featureFiles`\n'
+      : ''),
+    { label: label, phase: 'Tidy', schema: {
+      type: 'object',
+      properties: {
+        head: { type: 'string' },
+        dirty: { type: 'string' },
+        suiteGreen: { type: 'boolean' },
+        numstat: { type: 'string' },
+        featureFiles: { type: 'string' },
+      },
+      required: ['head', 'dirty', 'suiteGreen'],
+    } }
+  )
+}
+
+function lines(text) {
+  return (text || '').split('\n').map(l => l.trim()).filter(Boolean)
+}
+
+function tidyBroken(after) {
+  if (!after) return 'nothing measured the tree after tidying'
+  if (!after.suiteGreen) return 'the suite went red'
+  if (lines(after.dirty).length) return 'it left uncommitted edits'
+  const feature = lines(after.featureFiles)
+  let growth = 0
+  for (const row of lines(after.numstat)) {
+    const [added, removed, path] = row.split('\t')
+    if (!feature.includes(path)) return path + ' is outside the feature diff'
+    if (TEST_PATH.test(path)) return path + ' is a test file'
+    growth += (Number(added) || 0) - (Number(removed) || 0)
+  }
+  if (growth > TIDY_MAX_GROWTH) return 'it grew the diff by ' + growth + ' lines, past ' + TIDY_MAX_GROWTH
+  return null
+}
+
+async function tidy() {
+  if (sofar.suiteGreen === false) {
+    return { kept: false, skipped: 'the suite was red after review, so a red suite after tidying would prove nothing' }
+  }
+  const before = await measure('tidy:before')
+  if (!before) return { kept: false, skipped: 'the measuring agent returned nothing' }
+  if (!before.suiteGreen || lines(before.dirty).length) {
+    return { kept: false, skipped: 'the tree was red or dirty before tidying' }
+  }
+
+  const done = await agent(
+    'Make the code this branch added easier to read, without changing what it does.\n\n' +
+    'Run `git diff ' + target.mergeBase + ' HEAD -- \':!' + SPEC + '\'` and read it with ' +
+    'the whole files around it. The SPEC it builds is ' + SPEC + '. Edit only lines that ' +
+    'diff adds or changes. Look for:\n' +
+    '- a name that sends the reader elsewhere to learn what it holds\n' +
+    '- nesting a guard clause would flatten\n' +
+    '- a bare number in an expression that stands for a rule in the SPEC\n' +
+    '- a rule a reader can only recover by tracing arithmetic. Give it one place and a name\n\n' +
+    'After you commit, a script checks your commit with `git diff --numstat` and throws ' +
+    'all of it away if any of these fail:\n' +
+    '- only files the feature diff already touches, and no new file\n' +
+    '- no test file, so the tests stay the witness that behavior held\n' +
+    '- at most ' + TIDY_MAX_GROWTH + ' lines added beyond those removed\n' +
+    '- the suite stays green\n\n' +
+    'Two it cannot check, so they are on you: no behavior change, and no rename whose ' +
+    'callers sit outside the diff.\n\n' +
+    '"Nothing worth changing" is a real result. Commit nothing and say why in ' +
+    '`nothingReason`, naming what you looked at.\n\n' +
+    'Otherwise make one commit. ' + COMMIT + ' List each change in `changed`, one line ' +
+    'each. ' + AFTERWARD,
+    { label: 'tidy:edit', phase: 'Tidy', schema: {
+      type: 'object',
+      properties: {
+        report: { type: 'string' },
+        changed: { type: 'array', items: { type: 'string' } },
+        nothingReason: { type: 'string' },
+        ...AFTERWARD_FIELDS,
+      },
+      required: ['report'],
+    } }
+  )
+  afterward('Tidy', done)
+
+  const after = await measure('tidy:after', before.head)
+  if (after && after.head === before.head && !lines(after.dirty).length) {
+    return { kept: false, nothingReason: (done && (done.nothingReason || done.report)) || 'the tidy agent returned nothing' }
+  }
+
+  const broken = tidyBroken(after)
+  if (!broken) return { kept: true, changed: (done && done.changed) || [] }
+
+  log('Tidy undone: ' + broken)
+  const undone = await agent(
+    'Run `git reset --hard ' + before.head + '`, then `git rev-parse HEAD`. Nothing else. ' +
+    'Return the sha in `head`.',
+    { label: 'tidy:revert', phase: 'Tidy', schema: {
+      type: 'object', properties: { head: { type: 'string' } }, required: ['head'],
+    } }
+  )
+  return { kept: false, revertedBecause: broken, stuck: !undone || undone.head !== before.head }
+}
+
+sofar.tidy = await tidy()
+if (sofar.tidy.stuck) {
+  return halt('Tidy', 'the tidy commit broke a limit (' + sofar.tidy.revertedBecause + ') and ' +
+              'could not be undone. Reset the branch to the last review commit by hand')
+}
+
 // ----------------------------------------------------------------- Verify
 
 phase('Verify')
@@ -427,6 +549,9 @@ const opened = await agent(
       'nearest line that is. Leave `code` out of the note:\n' +
       JSON.stringify(sofar.reviewLeft, null, 2) + '\n\n'
     : '') +
+  'After the review, a tidy step took one pass at readability. Say in one sentence ' +
+  'what it changed, why it changed nothing, or why it was undone:\n' +
+  JSON.stringify(sofar.tidy) + '\n\n' +
   ARTIFACTS + ' They are not the uncommitted changes the skill stops for, and not a ' +
   'risk to report. Anything else uncommitted still stops you.\n\n' +
   'Return what you sent in `title`, `body` and `notes` whether or not the PR opened, ' +
