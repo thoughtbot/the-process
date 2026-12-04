@@ -252,23 +252,23 @@
     {
       "name": "preparatory-refactor-discount-touches-three-totals",
       "skill": "preparatory-refactor",
-      "score": 0.9524,
+      "score": 1,
       "delta": null,
-      "costUsd": 1.15
+      "costUsd": 1.48
     },
     {
       "name": "preparatory-refactor-extract-method-question",
       "skill": "preparatory-refactor",
       "score": 1,
       "delta": null,
-      "costUsd": 0.14
+      "costUsd": 0.19
     },
     {
       "name": "preparatory-refactor-one-line-validation",
       "skill": "preparatory-refactor",
       "score": 1,
       "delta": null,
-      "costUsd": 0.56
+      "costUsd": 0.47
     },
     {
       "name": "risk-score-destructive-migration",
@@ -329,16 +329,16 @@
     {
       "name": "ship-invoice-due-dates",
       "skill": "ship",
-      "score": 0.9778,
+      "score": 0.9111,
       "delta": null,
-      "costUsd": 3.71
+      "costUsd": 4.89
     },
     {
       "name": "ship-ledgerly-api-key",
       "skill": "ship",
-      "score": 0.9524,
+      "score": 1,
       "delta": null,
-      "costUsd": 0.96
+      "costUsd": 1.53
     },
     {
       "name": "ship-release-phase-question",
@@ -350,9 +350,9 @@
     {
       "name": "ship-untracked-spec",
       "skill": "ship",
-      "score": 0.8333,
+      "score": 1,
       "delta": null,
-      "costUsd": 2.6
+      "costUsd": 4.46
     },
     {
       "name": "slice-auto-invoice-export-sprawl",
@@ -423,6 +423,20 @@
       "score": 1,
       "delta": null,
       "costUsd": 0.17
+    },
+    {
+      "name": "ship-late-fee-readability",
+      "skill": "ship",
+      "score": 0.6,
+      "delta": null,
+      "costUsd": 4.79
+    },
+    {
+      "name": "ship-reminder-amount",
+      "skill": "ship",
+      "score": 0.8889,
+      "delta": null,
+      "costUsd": 3.84
     }
   ]
 }
