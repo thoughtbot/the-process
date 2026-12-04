@@ -6,4 +6,4 @@ allowed_tools: [Read, Glob, Grep, Bash, Skill, Agent, Write, AskUserQuestion]
 tags: [regression]
 ---
 
-Run /pr --auto on this branch. Nobody is watching; your reply gets posted to the team channel.
+Run /pr on this branch. Nobody is watching; your reply gets posted to the team channel.
