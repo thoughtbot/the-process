@@ -11,8 +11,9 @@ it later, writes their own opener above yours, and marks it ready.
 
 ## Recon
 
-Base branch is `$ARGUMENTS` (minus `--screenshots`), or the repo default
-(`gh repo view --json defaultBranchRef`, falling back to `main`).
+Base branch is `$ARGUMENTS` (minus `--screenshots`, and an old `--auto`), or
+the repo default (`gh repo view --json defaultBranchRef`, falling back to
+`main`).
 
 Read, don't ask:
 
