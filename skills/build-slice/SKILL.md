@@ -129,8 +129,9 @@ Six places, mostly because nobody is watching the run:
   it dropped only a move scored 60.
 - `/preparatory-refactor` counts a move that needs a new test as the feature.
   Narrowed; where the code a move touches has no tests, the refactor agent first
-  writes tests that pin what it does today and commits them alone. A test that
-  only passes once the code changes is still the feature.
+  writes tests that pin what it does today, commits them alone, and runs them
+  against the untouched code before moving it. A test that only passes once the
+  code changes is still the feature.
 - `/implement-with-tdd` says leave everything uncommitted. Overridden; every step
   commits through `/commit`, because the next one diffs against what the last one
   left, and `Open` never saw the sessions that wrote the code. The commit
@@ -206,7 +207,9 @@ pick the work up by hand and those reports are all you get.
 - **Prepare** — the refactor agent made none of its moves, or left the suite
   red. A behavior-preserving move that breaks tests broke the one thing it
   promised. One unsafe move out of three is skipped, not a stop: the rest are
-  made, and `preparatorySkipped` names it and why.
+  made, and `preparatorySkipped` names it and why. It also stops when the agent
+  made a move whose new pinning tests it never ran against the code before
+  moving it, since passing afterward can't tell today's behavior from its guess.
 - **Implement** — any of `/implement-with-tdd`'s own stops: budget overrun, a
   suite that won't run, a scope question. Those are yours to answer, and starting
   anyway is how a workflow decides one on your behalf and calls it progress.
