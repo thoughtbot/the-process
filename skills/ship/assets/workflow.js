@@ -178,9 +178,13 @@ if (justified.length) {
     prep.report + '\n\n' +
     'The suite that covers the site: ' + (prep.testCommand || 'find it yourself') + '. ' +
     'Where the report says the code a move touches is not covered, first write tests ' +
-    'that pin what it does today, and commit them on their own. They pass before the ' +
-    'move and after it, unchanged. A test that only passes once the code changes is ' +
-    'the feature, not preparation — skip that move.\n\n' + COMMIT + '\n\n' +
+    'that pin what it does today, and commit them on their own. Run them before you ' +
+    'touch the code: they have to pass against it as it is, or they pin your guess ' +
+    'instead of its behavior. Failing there, fix the tests, never the code, or skip ' +
+    'the move. Record each move you wrote tests for in `pinned`, with whether they ' +
+    'passed before the move. After the move they pass unchanged. A test that only ' +
+    'passes once the code changes is the feature, not preparation — skip that move.' +
+    '\n\n' + COMMIT + '\n\n' +
     'Return `git rev-parse HEAD` after your last commit in `headSha`: the refactor ' +
     'opens as its own PR, cut at that commit.\n\n' + AFTERWARD,
     { label: 'prepare:refactor', phase: 'Prepare', schema: {
@@ -194,6 +198,10 @@ if (justified.length) {
           move: { type: 'string' },
           reason: { type: 'string' },
         }, required: ['move', 'reason'] } },
+        pinned: { type: 'array', items: { type: 'object', properties: {
+          move: { type: 'string' },
+          passedBeforeMove: { type: 'boolean' },
+        }, required: ['move', 'passedBeforeMove'] } },
         stopReason: { type: 'string' },
         headSha: { type: 'string' },
         suiteGreen: { type: 'boolean' },
@@ -219,6 +227,14 @@ if (justified.length) {
   } else if (!made.made) {
     return halt('Prepare', 'no refactor was made: ' + (made.stopReason || 'no reason given'))
   } else {
+    // A green suite after the move can't tell pinned behavior from a guess the agent
+    // wrote to match its own refactor. Only a run against the old code can.
+    const unproven = (made.pinned || []).filter(p => !p.passedBeforeMove &&
+      (made.movesMade || []).includes(p.move))
+    if (unproven.length) {
+      return halt('Prepare', 'tests written to pin today\'s behavior were not shown to ' +
+                  'pass before the code moved, for: ' + unproven.map(p => p.move).join('; '))
+    }
     if (sofar.preparatorySkipped.length) {
       log(sofar.preparatorySkipped.length + ' preparatory move(s) skipped as unsafe — ' +
           'the rest were made')
