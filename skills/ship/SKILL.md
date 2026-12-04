@@ -124,7 +124,9 @@ Six places, mostly because nobody is watching the run:
 - `/preparatory-refactor` drops moves it scores under 80. Overridden; the score
   landed between 80 and 90 on every move in testing, so the cutoff picked moves
   at random. A move is made when it cuts the files the feature touches, or turns
-  scattered edits into one function's body.
+  scattered edits into one function's body. The agent arguing for the move
+  supplies those file lists, so a floor of 70 stays as a backstop: in testing
+  it dropped only a move scored 60.
 - `/preparatory-refactor` counts a move that needs a new test as the feature.
   Narrowed; where the code a move touches has no tests, the refactor agent first
   writes tests that pin what it does today and commits them alone. A test that

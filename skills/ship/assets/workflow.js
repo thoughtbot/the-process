@@ -154,8 +154,10 @@ afterward('Prepare: identify', prep)
 sofar.preparatoryReport = prep.report
 
 // A score clusters at 80-85 whether the move is good or not. The file lists are
-// what the sketch actually showed, so they decide.
-const shrinks = m => m.becomesOneBody || m.landsAfter.length < m.landsToday.length
+// what the sketch actually showed, so they decide. They come from the agent arguing
+// for the move, though, so a move it scores under 70 doesn't get made on them alone.
+const shrinks = m => m.confidence >= 70 &&
+  (m.becomesOneBody || m.landsAfter.length < m.landsToday.length)
 const justified = (prep.moves || []).filter(shrinks)
 let made = null
 
