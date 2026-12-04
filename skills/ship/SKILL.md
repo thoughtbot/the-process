@@ -56,7 +56,8 @@ Needs you: nobody ran the app. 2 screenshots in tmp/ship/, not on the PR.
 ```
 
 - **Draft PR** — `prUrl`. None means it never opened: say so with
-  `notOpenedReason`.
+  `notOpenedReason`. With a `preparatoryPrUrl`, list it first as the
+  refactor PR, and say the feature PR stacks on it, so it merges first.
 - **Built** — the SPEC's criteria that got built, one line. Add any in
   `criteriaUnbuilt` as "not built: …".
 - **Checked** — `suiteGreen` first; false means the branch is red, whatever
@@ -65,7 +66,8 @@ Needs you: nobody ran the app. 2 screenshots in tmp/ship/, not on the PR.
 - **Needs you** — only what applies, comma-separated: a red suite, unbuilt
   criteria, `reviewLeft` findings (how many, and that they're line notes on
   the PR), `lensesUnchecked`, an app nobody drove,
-  `screenshots` to attach (local paths; nothing uploads them yet), and a
+  `screenshots` to attach (local paths; nothing uploads them yet), a
+  `strayBranch` to delete, and a
   description nobody checked (`checkChanges` is null). Nothing applies? "Needs
   you: nothing."
 
@@ -108,16 +110,28 @@ object in a trenchcoat." So the script spawns the five itself, each told to read
 one `agents/*.md` fragment and nothing else. The prompts stay in the review
 skill; the script only owns the dispatch.
 
-`/preparatory-refactor` loses its recon fan-out the same way, and takes the
-fallback its own SKILL.md already sanctions — a timeboxed skim. Weaker, and the
-report says so rather than letting a skim read as a sweep.
+`/preparatory-refactor` would lose its three searches the same way and fall back
+to a skim. So the script runs them too: where the feature lands first, then
+recent commits there and the tests that cover it, side by side. The identify
+agent gets their reports and still reads the site files itself.
 
 ## Where it deviates from the skills
 
-Three places, each because nobody is watching the run:
+Six places, mostly because nobody is watching the run:
 
 - `/preparatory-refactor` identifies and refuses to edit. Kept — a second agent
   makes the move, so the one proposing it isn't the one defending it.
+- `/preparatory-refactor` drops moves it scores under 80. Overridden; the score
+  landed between 80 and 90 on every move in testing, so the cutoff picked moves
+  at random. A move is made when it cuts the files the feature touches, or turns
+  scattered edits into one function's body. The agent arguing for the move
+  supplies those file lists, so a floor of 70 stays as a backstop: in testing
+  it dropped only a move scored 60.
+- `/preparatory-refactor` counts a move that needs a new test as the feature.
+  Narrowed; where the code a move touches has no tests, the refactor agent first
+  writes tests that pin what it does today, commits them alone, and runs them
+  against the untouched code before moving it. A test that only passes once the
+  code changes is still the feature.
 - `/implement-with-tdd` says leave everything uncommitted. Overridden; every step
   commits through `/commit`, because the next one diffs against what the last one
   left, and `Open` never saw the sessions that wrote the code. The commit
@@ -126,7 +140,8 @@ Three places, each because nobody is watching the run:
   PR with them still untracked.
 - `/pr --auto` checks its own description with a subagent. A workflow agent
   can't spawn one, so the script runs that check as its own agent, after the PR
-  is open, and the check edits the PR in place.
+  is open, and the check edits the PR in place. Only the feature PR gets it;
+  the refactor PR goes out unchecked.
 - `/multi-lens-review` refuses to apply findings unasked. Overridden for what it files under
   Defects and Compatibility — the two that cost something the moment this ships,
   which is why its own synthesis sorts them first. Conventions, domains and
@@ -166,13 +181,35 @@ the first.
 
 A red suite before Tidy skips it. A red suite after would prove nothing.
 
+## Two PRs when it refactors
+
+A refactor plus the feature it made room for is too much for one review. When
+`Prepare` made a move, `Open` cuts a `-prep` branch at its last commit and opens
+that as its own draft PR. The feature PR stacks on it:
+
+```
+main <-- feature-prep    refactor only, no behavior change
+           <-- feature   the SPEC, "Depends on" the refactor PR
+```
+
+Merge the refactor PR first. GitHub points the feature PR at `main` once the
+`-prep` branch is deleted. If you squash-merge, the feature branch still holds
+the original refactor commits, so rebase it onto `main` before merging.
+
+If the refactor PR fails to open, the run says so and opens one PR with both.
+The `-prep` branch may already be pushed; `strayBranch` names it.
+
 ## Where it stops
 
 Every halt carries out every report the run produced, because a halt is where you
 pick the work up by hand and those reports are all you get.
 
-- **Prepare** — the refactor agent stopped, or left the suite red. A
-  behavior-preserving move that breaks tests broke the one thing it promised.
+- **Prepare** — the refactor agent made none of its moves, or left the suite
+  red. A behavior-preserving move that breaks tests broke the one thing it
+  promised. One unsafe move out of three is skipped, not a stop: the rest are
+  made, and `preparatorySkipped` names it and why. It also stops when the agent
+  made a move whose new pinning tests it never ran against the code before
+  moving it, since passing afterward can't tell today's behavior from its guess.
 - **Implement** — any of `/implement-with-tdd`'s own stops: budget overrun, a
   suite that won't run, a scope question. Those are yours to answer, and starting
   anyway is how a workflow decides one on your behalf and calls it progress.
