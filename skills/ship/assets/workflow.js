@@ -166,19 +166,21 @@ if (justified.length) {
   made = await agent(
     'Make these behavior-preserving refactors: ' +
     justified.map(m => m.move).join('; ') + '. They were proposed by a session that ' +
-    'could not edit code, and you are not that session. If a move turns out not to be ' +
-    'behavior-preserving once you are in the files, stop and say so rather than ' +
-    'reshaping it into something that is. Set `made` false and name the reason; ' +
-    'stopping is a real result here and the run records it.\n\n' +
+    'could not edit code, and you are not that session.\n\n' +
+    'Make them one at a time, committing each before starting the next. If a move ' +
+    'turns out not to be behavior-preserving once you are in the files, put the tree ' +
+    'back to your last commit, list the move in `movesSkipped` with the reason, and ' +
+    'go on to the next. Never reshape it into something that is. Set `made` true when ' +
+    'at least one move is committed, and false with a `stopReason` when none is.\n\n' +
     'If the report below proposes no refactor at all — it says to skip preparation ' +
     'and go straight to the feature — set `nothingProposed` true, `made` false, and ' +
-    'change nothing. A move you judged unsafe is a stop, not this.\n\n' +
+    'change nothing. A move you judged unsafe is a skip, not this.\n\n' +
     prep.report + '\n\n' +
     'The suite that covers the site: ' + (prep.testCommand || 'find it yourself') + '. ' +
     'Where the report says the code a move touches is not covered, first write tests ' +
     'that pin what it does today, and commit them on their own. They pass before the ' +
     'move and after it, unchanged. A test that only passes once the code changes is ' +
-    'the feature, not preparation — stop there.\n\n' + COMMIT + '\n\n' +
+    'the feature, not preparation — skip that move.\n\n' + COMMIT + '\n\n' +
     'Return `git rev-parse HEAD` after your last commit in `headSha`: the refactor ' +
     'opens as its own PR, cut at that commit.\n\n' + AFTERWARD,
     { label: 'prepare:refactor', phase: 'Prepare', schema: {
@@ -188,6 +190,10 @@ if (justified.length) {
         made: { type: 'boolean' },
         nothingProposed: { type: 'boolean' },
         movesMade: { type: 'array', items: { type: 'string' } },
+        movesSkipped: { type: 'array', items: { type: 'object', properties: {
+          move: { type: 'string' },
+          reason: { type: 'string' },
+        }, required: ['move', 'reason'] } },
         stopReason: { type: 'string' },
         headSha: { type: 'string' },
         suiteGreen: { type: 'boolean' },
@@ -205,12 +211,18 @@ if (justified.length) {
   if (made.suiteGreen === false) {
     return halt('Prepare', 'the suite is red after a refactor that was supposed to be ' +
                 'behavior-preserving — that is the one thing it promised')
-  } else if (made.nothingProposed && !made.made && !(made.movesMade || []).length) {
+  }
+  sofar.preparatorySkipped = made.movesSkipped || []
+  if (made.nothingProposed && !made.made && !(made.movesMade || []).length) {
     log('The preparatory report proposed no refactor — going straight to the feature')
     sofar.preparatoryMoves = []
   } else if (!made.made) {
-    return halt('Prepare', 'the refactor was not made: ' + (made.stopReason || 'no reason given'))
+    return halt('Prepare', 'no refactor was made: ' + (made.stopReason || 'no reason given'))
   } else {
+    if (sofar.preparatorySkipped.length) {
+      log(sofar.preparatorySkipped.length + ' preparatory move(s) skipped as unsafe — ' +
+          'the rest were made')
+    }
     sofar.preparatoryMoves = made.movesMade || justified.map(m => m.move)
     sofar.preparatorySha = made.headSha || null
   }

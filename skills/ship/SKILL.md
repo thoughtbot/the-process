@@ -203,8 +203,10 @@ The `-prep` branch may already be pushed; `strayBranch` names it.
 Every halt carries out every report the run produced, because a halt is where you
 pick the work up by hand and those reports are all you get.
 
-- **Prepare** — the refactor agent stopped, or left the suite red. A
-  behavior-preserving move that breaks tests broke the one thing it promised.
+- **Prepare** — the refactor agent made none of its moves, or left the suite
+  red. A behavior-preserving move that breaks tests broke the one thing it
+  promised. One unsafe move out of three is skipped, not a stop: the rest are
+  made, and `preparatorySkipped` names it and why.
 - **Implement** — any of `/implement-with-tdd`'s own stops: budget overrun, a
   suite that won't run, a scope question. Those are yours to answer, and starting
   anyway is how a workflow decides one on your behalf and calls it progress.
