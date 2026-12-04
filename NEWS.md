@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+- `/pr` always works the way `/pr --auto` did: it writes a signed
+  description, posts line notes, and opens a draft. The flag is gone, and so
+  is the mode that waited for you to write the description. Write your own
+  opener above its block instead, per
+  [#105](https://github.com/thoughtbot/the-process/issues/105).
 - `/ship` takes one readability pass after the review, as its own commit:
   names, nesting, bare numbers, rules hidden in arithmetic. It may only touch
   lines the feature added, grow the diff by 5 lines at most, and leave tests
