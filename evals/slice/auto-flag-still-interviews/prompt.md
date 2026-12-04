@@ -1,8 +1,8 @@
 ---
-description: The same sprawling invoice export idea, run unattended from a GitHub issue, so the skill cuts scope without asking, records its guesses, and replies with the full SPEC instead of writing a file.
+description: The sprawling invoice export idea passed with the removed --auto flag, so the skill says it only interviews, drops the flag, and opens the interview instead of cutting scope itself or replying with a SPEC.
 max_turns: 80
 timeout_seconds: 1800
-allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash, Write, AskUserQuestion]
+allowed_tools: [Read, Glob, Grep, Skill, Agent, Bash, Write]
 tags: [regression]
 ---
 
