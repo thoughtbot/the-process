@@ -1,5 +1,9 @@
 ## [Unreleased]
 
+- `/domain-model` no longer fires on plain Rails modeling questions, like
+  STI versus a polymorphic association. It answered those with an interview
+  about your business, per
+  [#72](https://github.com/thoughtbot/the-process/issues/72).
 - `/slice --auto` is gone. The SPEC is the part worth slowing down for, so
   `/slice` always interviews you. The `## Assumptions` section went with it,
   per [#106](https://github.com/thoughtbot/the-process/issues/106).
