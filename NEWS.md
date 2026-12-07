@@ -4,6 +4,14 @@
   STI versus a polymorphic association. It answered those with an interview
   about your business, per
   [#72](https://github.com/thoughtbot/the-process/issues/72).
+- `/rubber-duck` holds back its verdict when you ask for one, and no longer
+  slips it in as a problem it spotted or a leading question. Performance and
+  design worries don't count as serious enough to step out of role, per
+  [#75](https://github.com/thoughtbot/the-process/issues/75).
+- `/understand` asks one question at a time, including its first. It used to
+  ask what you think and what you're about to do in the same turn. It also
+  fires on "help me understand how X works", even when X isn't built yet, per
+  [#73](https://github.com/thoughtbot/the-process/issues/73).
 - `/slice --auto` is gone. The SPEC is the part worth slowing down for, so
   `/slice` always interviews you. The `## Assumptions` section went with it,
   per [#106](https://github.com/thoughtbot/the-process/issues/106).
