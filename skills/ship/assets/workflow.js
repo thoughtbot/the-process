@@ -25,11 +25,6 @@ const COMMIT =
   'each message should state what the change does, what it does not cover, and ' +
   'anything left unverified.'
 
-const NO_NESTING =
-  'You have no tool for spawning subagents. Where the skill says to dispatch them, ' +
-  'follow its own stated fallback and say in your report that you did, so nobody ' +
-  'reads a timeboxed skim as a full sweep.'
-
 const AFTERWARD =
   'Also fill `assumptions`, `surprises` and `unsure`, one short line each, all about ' +
   'the change and the repo: what this step took as given that neither the SPEC nor the ' +
@@ -65,15 +60,72 @@ function halt(phaseName, reason) {
 
 phase('Prepare')
 
+// The skill's step 2 is three searches in two waves. An agent here can't spawn them,
+// so the script does, and hands the identify agent what they found.
+const READ_ONLY =
+  'Read and report only: no command that writes, stages, or checks anything out. ' +
+  'Read whole files rather than sampling excerpts, give exact paths and line numbers ' +
+  'over prose, and stop at the 10 files most worth reading. If you stop early, say so.'
+
+const site = await agent(
+  'Find where this SPEC\'s behavior would go in this repo: ' + SPEC + '\n\n' +
+  'Report the site (the functions, modules, or files where the new behavior lands) and ' +
+  'every caller of them. If the SPEC has a `## Where to look` section, start from ' +
+  'those paths, but confirm them; they can be stale. ' + READ_ONLY,
+  { label: 'prepare:site', phase: 'Prepare', schema: {
+    type: 'object',
+    properties: {
+      report: { type: 'string' },
+      sitePaths: { type: 'array', items: { type: 'string' } },
+    },
+    required: ['report', 'sitePaths'],
+  } }
+)
+
+let recon = 'Not run: the site search returned nothing.'
+if (site && site.sitePaths.length) {
+  const paths = site.sitePaths.map(p => "'" + p + "'").join(' ')
+  const [history, tests] = await parallel([
+    () => agent(
+      'Run `git log --oneline -20 -- ' + paths + '`, then read the two or three ' +
+      'commits that added behavior rather than fixed it. Report each one\'s file list. ' +
+      READ_ONLY,
+      { label: 'prepare:history', phase: 'Prepare', schema: {
+        type: 'object', properties: { report: { type: 'string' } }, required: ['report'],
+      } }
+    ),
+    () => agent(
+      'Find which tests cover these paths, what each exercises there, and the command ' +
+      'that runs them: ' + paths + '\n\nSay plainly where nothing covers the code. ' +
+      'Do not run the tests. ' + READ_ONLY,
+      { label: 'prepare:tests', phase: 'Prepare', schema: {
+        type: 'object', properties: { report: { type: 'string' } }, required: ['report'],
+      } }
+    ),
+  ])
+  recon =
+    '## The site\n' + site.report + '\n\n' +
+    '## Prior art\n' + (history ? history.report : 'Not run: this search died.') + '\n\n' +
+    '## The safety net\n' + (tests ? tests.report : 'Not run: this search died.')
+}
+
 const prep = await agent(
   'Invoke the `preparatory-refactor` skill with this SPEC as its argument: ' + SPEC + '\n\n' +
-  NO_NESTING + '\n\n' +
+  'The searches its step 2 dispatches already ran; their reports are below. Use them ' +
+  'instead of dispatching, and still read the site files yourself, as the skill says. ' +
+  'Where a report says "Not run", the skill\'s rule for a failed search applies.\n\n' +
+  recon + '\n\n' +
   'The skill is right that you identify and do not edit. Change nothing. Nobody is ' +
-  'watching this run, so there is no one to show the naive diff to — write it, use ' +
+  'watching this run, so there is no one to show the naive diff to: write it, use ' +
   'it, and fold what it proves into the report.\n\n' +
-  'Return the report verbatim in `report`, and the moves you would defend. A move is ' +
-  'a refactor to make. When the skill says no preparation is needed, `moves` is ' +
-  'empty — "no refactor" is the absence of a move, never a move of its own. ' + AFTERWARD,
+  'One deviation: ignore the skill\'s 80 floor. Report your best one to three moves ' +
+  'whose sketch shows the feature\'s diff getting smaller, still scored, best first. ' +
+  'The script decides from the files, not the score. For each, list in `landsToday` the files the feature touches without the ' +
+  'move, and in `landsAfter` the files it touches after. Set `becomesOneBody` when the ' +
+  'move turns edits threaded through existing lines into the body of one function.\n\n' +
+  'Return the report verbatim in `report`. When the skill says no preparation is ' +
+  'needed, `moves` is empty: "no refactor" is the absence of a move, never a move of ' +
+  'its own. ' + AFTERWARD,
   { label: 'prepare:identify', phase: 'Prepare', schema: {
     type: 'object',
     properties: {
@@ -81,7 +133,10 @@ const prep = await agent(
       moves: { type: 'array', items: { type: 'object', properties: {
         move: { type: 'string' },
         confidence: { type: 'number' },
-      }, required: ['move', 'confidence'] } },
+        landsToday: { type: 'array', items: { type: 'string' } },
+        landsAfter: { type: 'array', items: { type: 'string' } },
+        becomesOneBody: { type: 'boolean' },
+      }, required: ['move', 'confidence', 'landsToday', 'landsAfter', 'becomesOneBody'] } },
       testCommand: { type: 'string' },
       ...AFTERWARD_FIELDS,
     },
@@ -98,24 +153,40 @@ if (!prep) {
 afterward('Prepare: identify', prep)
 sofar.preparatoryReport = prep.report
 
-const justified = (prep.moves || []).filter(m => m.confidence >= 80)
+// A score clusters at 80-85 whether the move is good or not. The file lists are
+// what the sketch actually showed, so they decide. They come from the agent arguing
+// for the move, though, so a move it scores under 70 doesn't get made on them alone.
+const shrinks = m => m.confidence >= 70 &&
+  (m.becomesOneBody || m.landsAfter.length < m.landsToday.length)
+const justified = (prep.moves || []).filter(shrinks)
 let made = null
 
 if (justified.length) {
-  log(justified.length + ' preparatory move(s) cleared the bar — making them')
+  log(justified.length + ' preparatory move(s) shrink the feature\'s diff — making them')
   made = await agent(
-    'Make this behavior-preserving refactor. It was proposed by a session that could ' +
-    'not edit code, and you are not that session — if the move turns out not to be ' +
-    'behavior-preserving once you are in the files, stop and say so rather than ' +
-    'reshaping it into something that is. Set `made` false and name the reason; ' +
-    'stopping is a real result here and the run records it.\n\n' +
+    'Make these behavior-preserving refactors: ' +
+    justified.map(m => m.move).join('; ') + '. They were proposed by a session that ' +
+    'could not edit code, and you are not that session.\n\n' +
+    'Make them one at a time, committing each before starting the next. If a move ' +
+    'turns out not to be behavior-preserving once you are in the files, put the tree ' +
+    'back to your last commit, list the move in `movesSkipped` with the reason, and ' +
+    'go on to the next. Never reshape it into something that is. Set `made` true when ' +
+    'at least one move is committed, and false with a `stopReason` when none is.\n\n' +
     'If the report below proposes no refactor at all — it says to skip preparation ' +
     'and go straight to the feature — set `nothingProposed` true, `made` false, and ' +
-    'change nothing. A move you judged unsafe is a stop, not this.\n\n' +
+    'change nothing. A move you judged unsafe is a skip, not this.\n\n' +
     prep.report + '\n\n' +
     'The suite that covers the site: ' + (prep.testCommand || 'find it yourself') + '. ' +
-    'It passes now and passes after, unchanged. A move that needs a new test is the ' +
-    'feature, not preparation — stop there.\n\n' + COMMIT + '\n\n' + AFTERWARD,
+    'Where the report says the code a move touches is not covered, first write tests ' +
+    'that pin what it does today, and commit them on their own. Run them before you ' +
+    'touch the code: they have to pass against it as it is, or they pin your guess ' +
+    'instead of its behavior. Failing there, fix the tests, never the code, or skip ' +
+    'the move. Record each move you wrote tests for in `pinned`, with whether they ' +
+    'passed before the move. After the move they pass unchanged. A test that only ' +
+    'passes once the code changes is the feature, not preparation — skip that move.' +
+    '\n\n' + COMMIT + '\n\n' +
+    'Return `git rev-parse HEAD` after your last commit in `headSha`: the refactor ' +
+    'opens as its own PR, cut at that commit.\n\n' + AFTERWARD,
     { label: 'prepare:refactor', phase: 'Prepare', schema: {
       type: 'object',
       properties: {
@@ -123,7 +194,16 @@ if (justified.length) {
         made: { type: 'boolean' },
         nothingProposed: { type: 'boolean' },
         movesMade: { type: 'array', items: { type: 'string' } },
+        movesSkipped: { type: 'array', items: { type: 'object', properties: {
+          move: { type: 'string' },
+          reason: { type: 'string' },
+        }, required: ['move', 'reason'] } },
+        pinned: { type: 'array', items: { type: 'object', properties: {
+          move: { type: 'string' },
+          passedBeforeMove: { type: 'boolean' },
+        }, required: ['move', 'passedBeforeMove'] } },
         stopReason: { type: 'string' },
+        headSha: { type: 'string' },
         suiteGreen: { type: 'boolean' },
         ...AFTERWARD_FIELDS,
       },
@@ -139,16 +219,31 @@ if (justified.length) {
   if (made.suiteGreen === false) {
     return halt('Prepare', 'the suite is red after a refactor that was supposed to be ' +
                 'behavior-preserving — that is the one thing it promised')
-  } else if (made.nothingProposed && !made.made && !(made.movesMade || []).length) {
+  }
+  sofar.preparatorySkipped = made.movesSkipped || []
+  if (made.nothingProposed && !made.made && !(made.movesMade || []).length) {
     log('The preparatory report proposed no refactor — going straight to the feature')
     sofar.preparatoryMoves = []
   } else if (!made.made) {
-    return halt('Prepare', 'the refactor was not made: ' + (made.stopReason || 'no reason given'))
+    return halt('Prepare', 'no refactor was made: ' + (made.stopReason || 'no reason given'))
   } else {
+    // A green suite after the move can't tell pinned behavior from a guess the agent
+    // wrote to match its own refactor. Only a run against the old code can.
+    const unproven = (made.pinned || []).filter(p => !p.passedBeforeMove &&
+      (made.movesMade || []).includes(p.move))
+    if (unproven.length) {
+      return halt('Prepare', 'tests written to pin today\'s behavior were not shown to ' +
+                  'pass before the code moved, for: ' + unproven.map(p => p.move).join('; '))
+    }
+    if (sofar.preparatorySkipped.length) {
+      log(sofar.preparatorySkipped.length + ' preparatory move(s) skipped as unsafe — ' +
+          'the rest were made')
+    }
     sofar.preparatoryMoves = made.movesMade || justified.map(m => m.move)
+    sofar.preparatorySha = made.headSha || null
   }
 } else {
-  log('The preparatory pass found no move worth defending — going straight to the feature')
+  log('The preparatory pass found no move that shrinks the feature\'s diff — going straight to the feature')
   sofar.preparatoryMoves = []
 }
 
@@ -537,9 +632,54 @@ if (verified) {
 
 phase('Open')
 
+// A refactor and the feature it made room for, in one PR, is too big to review.
+// The refactor goes up first, and the feature PR stacks on it.
+let prepPr = null
+if (sofar.preparatorySha) {
+  prepPr = await agent(
+    'This branch starts with a behavior-preserving refactor that ends at commit ' +
+    sofar.preparatorySha + '. Everything after it is the feature. Open the refactor ' +
+    'as its own draft PR, so the feature PR can stack on it.\n\n' +
+    'Note the current branch. Create a branch named after it with `-prep` on the end, ' +
+    'at ' + sofar.preparatorySha + ', and check it out. Invoke the `pr` skill with ' +
+    '`--auto` and follow its Autonomous mode; it pushes and opens the PR against the ' +
+    'repo\'s default branch. Its "Have it checked" step needs a subagent you do not ' +
+    'have: skip that step only. Then check the original branch back out, whatever ' +
+    'happened.\n\n' +
+    'The PR changes no behavior, so its description says what it makes room for: ' +
+    'the SPEC is ' + SPEC + '. No issue link; the feature PR closes the issue.\n\n' +
+    ARTIFACTS + ' They are not the uncommitted changes the skill stops for.\n\n' +
+    'Return the branch in `branch`, and the PR URL in `prUrl` or why it did not open ' +
+    'in `notOpenedReason`.',
+    { label: 'open:prep', phase: 'Open', schema: {
+      type: 'object',
+      properties: {
+        branch: { type: 'string' },
+        prUrl: { type: 'string' },
+        notOpenedReason: { type: 'string' },
+      },
+      required: ['branch'],
+    } }
+  )
+  if (prepPr && prepPr.prUrl) {
+    sofar.preparatoryPrUrl = prepPr.prUrl
+  } else {
+    log('The refactor PR did not open (' + ((prepPr && prepPr.notOpenedReason) || 'agent ' +
+        'returned nothing') + ') — opening refactor and feature as one PR')
+    if (prepPr) sofar.strayBranch = prepPr.branch
+    prepPr = null
+  }
+}
+
 const opened = await agent(
   'Invoke the `pr` skill with `--auto` and follow its Autonomous mode. The SPEC this ' +
   'branch builds is ' + SPEC + '.\n\n' +
+  (prepPr
+    ? 'This branch stacks on ' + prepPr.branch + ', the refactor that made room for ' +
+      'it, already open as ' + prepPr.prUrl + '. Pass ' + prepPr.branch + ' as the ' +
+      'skill\'s base branch, so this PR shows only the feature, and put "Depends on ' +
+      prepPr.prUrl + '" on its own line above the issue link.\n\n'
+    : '') +
   'Its "Have it checked" step needs a subagent, and you have no tool for spawning ' +
   'one. Skip that step only; a fresh agent checks your work after you.\n\n' +
   'Post the line notes `/pr --auto` calls for. Post no other comment on the PR.\n\n' +
