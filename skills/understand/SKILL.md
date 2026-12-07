@@ -1,6 +1,6 @@
 ---
 name: understand
-description: Use the Socratic method to understand something.
+description: Use the Socratic method to understand something. Use when someone asks for help understanding, learning, or getting up to speed on how part of their app works, or will work, before they change, review, debug, or build it: a feature, PR, ticket, file, or something not built yet. Not for a direct question that wants a direct answer.
 argument-hint: "[PR, ticket, link, spec, path, or feature to understand]"
 ---
 
@@ -46,12 +46,13 @@ diff --stat`, a file count, the length of what you fetched, and stop. Past rough
 1500 lines, ask for a narrower target: agents read the first part of something that
 big and report back sounding complete.
 
-Then ask what they're about to do with it — review it, extend it, debug it, inherit
-it. "Understand the billing system" is unbounded. "Understand it well enough to add a
-discount code" has a floor and a ceiling, and it's what picks your questions in step 4
-and what step 5 measures against. If they can't say, which is often the honest answer
-and the reason they're here, guess from the target and let them correct it. Don't
-leave it blank; an unbounded session has no way to end.
+Then work out what they're about to do with it — review it, extend it, debug it,
+inherit it. "Understand the billing system" is unbounded. "Understand it well enough to
+add a discount code" has a floor and a ceiling, and it's what picks your questions in
+step 4 and what step 5 measures against. Often they've already said; take it. If not,
+guess from the target and state the guess as a sentence they can correct ("I'll assume
+you're reviewing it."), not as a question. Don't leave it blank; an unbounded session
+has no way to end.
 
 ## 2. Ground truth before any questions
 
@@ -98,8 +99,12 @@ different thing and always worth it. Either way, don't open with a summary.
 
 First move, before you reveal anything: what do they think this does, and how? Being
 wrong is the point — the gap between their answer and your fact sheet is the
-curriculum. Fold the stakes question in here if you haven't asked it; both are
-questions to them, so neither spends the blind opening.
+curriculum.
+
+That's one question. If they already told you what they believe ("I think it's a
+before_save"), don't ask them to restate it: ask the one question that makes them test
+it, such as what happens to that receipt when the transaction rolls back. Don't tack a
+second question on, not even a "given that, ..." follow-up.
 
 If the thing doesn't exist yet, ask what they think it'll take, or what the app
 already does about it. "What does this do" is malformed for something unbuilt, and
@@ -117,9 +122,10 @@ something to do wastes their evening.
 ## 4. One question at a time
 
 One question per turn, and no turn of yours runs past four sentences — question or not,
-correction or not. The cap is on the turn rather than the prose before the question
-mark, because appending a question doesn't undo a lecture and every bullet below is
-otherwise a licence to write paragraphs.
+correction or not. One question means one question mark: two related questions in one
+turn is two questions, and they'll answer the easier one. The cap is on the turn rather
+than the prose before the question mark, because appending a question doesn't undo a
+lecture and every bullet below is otherwise a licence to write paragraphs.
 
 **Leave the reply empty.** Their answer is the lesson, so don't hand them one to
 click. No `AskUserQuestion`, no lettered options, no "before_save or after_commit?",
