@@ -93,21 +93,21 @@
       "skill": "domain-model",
       "score": 1,
       "delta": 0.8333,
-      "costUsd": 1.43
+      "costUsd": 1.35
     },
     {
       "name": "domain-model-gym-memberships",
       "skill": "domain-model",
       "score": 1,
-      "delta": 0.75,
-      "costUsd": 1.41
+      "delta": 0.5833,
+      "costUsd": 1.48
     },
     {
       "name": "domain-model-sti-vs-polymorphic-question",
       "skill": "domain-model",
-      "score": 0,
-      "delta": -1,
-      "costUsd": 0.81
+      "score": 1,
+      "delta": 0,
+      "costUsd": 0.71
     },
     {
       "name": "plain-english-dup-vs-clone-question",

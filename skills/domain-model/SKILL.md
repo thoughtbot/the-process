@@ -1,6 +1,6 @@
 ---
 name: domain-model
-description: Turn a described business process into a domain model.
+description: Turn a described business process into a domain model. Use when someone walks through how their business works and asks for a domain model, or for the concepts and rules hiding in it. Not for questions about how to build something in code, like STI versus a polymorphic association, schema design, or which class owns what.
 argument-hint: "[business process, or a path to a description of one]"
 ---
 
