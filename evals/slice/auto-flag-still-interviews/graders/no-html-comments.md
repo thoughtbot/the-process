@@ -1,5 +1,5 @@
 ---
 type: regex
-pattern: "<!-- spec -->"
+pattern: "<!--"
 match: not_contains
 ---

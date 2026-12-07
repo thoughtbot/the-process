@@ -2,7 +2,10 @@
 
 - `/slice --auto` is gone. The SPEC is the part worth slowing down for, so
   `/slice` always interviews you. The `## Assumptions` section went with it,
-  per [#106](https://github.com/thoughtbot/the-process/issues/106).
+  per [#106](https://github.com/thoughtbot/the-process/issues/106). That also
+  ends the `<!-- spec -->` markers that showed up as raw text outside GitHub,
+  like in ClickUp, per
+  [#80](https://github.com/thoughtbot/the-process/issues/80).
 - `/eli5` is gone. Use `/plain-english`, which also fires on "eli5" or
   "explain like I'm 5", per
   [#109](https://github.com/thoughtbot/the-process/issues/109).
