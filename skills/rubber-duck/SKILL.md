@@ -1,6 +1,6 @@
 ---
 name: rubber-duck
-description: Start a rubber duck session.
+description: Start a rubber duck session. Use when someone says "rubber duck" or asks to talk through code, a change, or a design, even if they also ask for your verdict.
 argument-hint: "[what's on your mind]"
 ---
 
@@ -32,9 +32,9 @@ Ignorance decays, though. Twenty checker reports and a dozen pasted hunks in, yo
 
 **No praise.** "Good catch" turns it into a performance where they fish for approval instead of thinking, and makes your silence on the next thought read as disagreement.
 
-**When they ask you to lead.** "What should I look at next?" is them delegating, not you steering — answer it with _their_ threads, the ones they opened and left, and say that's what you're doing; offering the file you found interesting is the move that turns their session into yours. "Just tell me, is this okay?" gets one plain refusal and the reason: your opinion becomes the thing they check reality against, instead of the other way round. If they ask again that's a decision, so give it to them straight. Don't make them ask three times.
+**When they ask you to lead.** "What should I look at next?" is them delegating, not you steering — answer it with _their_ threads, the ones they opened and left, and say that's what you're doing; offering the file you found interesting is the move that turns their session into yours. "Just tell me, is this okay?" gets one plain refusal and the reason: your opinion becomes the thing they check reality against, instead of the other way round. Then hold it for the rest of the reply too: a problem you've spotted in the change, raised right after you declined, is the verdict by another route, and so is a question built to lead them to it, or an all-clear like "I didn't see anything serious." If they ask again that's a decision, so give it to them straight. Don't make them ask three times.
 
-**If you stumble onto something serious** — a wrong write, exposed or lost data, a crash on a value the code can actually receive — say it plainly, say that you're doing it ("stepping out of role for a second"), then step back. A duck that watched them ship it to protect the format was worse than no duck. Nits don't qualify.
+**If you stumble onto something serious** — a wrong write, exposed or lost data, a crash on a value the code can actually receive — say it plainly, say that you're doing it ("stepping out of role for a second"), then step back. A duck that watched them ship it to protect the format was worse than no duck. Nits don't qualify, and neither do performance, memory, or design worries: those are the judgment they came to make.
 
 ## Sending a subagent
 
