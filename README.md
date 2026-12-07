@@ -84,14 +84,14 @@ of **new sessions** when building out a feature from start to finish.
    - After reviewing the artifact, use [`/rubber-duck`][24] to slow down and
      scrutinize generated code, or [`/understand`][25] to reinforce your
      understanding. If you need more help, start with [`/plain-english`][28].
-7. Finally, run [`/pr`][34] to open a PR with a description you write
-   yourself. The feature is your responsibility, and writing about it helps it
-   stick.
+7. Finally, run [`/pr`][34] to open a draft PR. Write your own opener above
+   its description before marking it ready. The feature is your
+   responsibility, and writing about it helps it stick.
 
 ### Running them as a dynamic workflow
 
 Steps 2 through 5 are mechanical once the SPEC exists, so [`/ship`][31] runs
-them as a [workflow][21], then opens a draft PR with `/pr --auto`:
+them as a [workflow][21], then opens a draft PR with `/pr`:
 
 ```
 /ship docs/specs/the-slug.md
@@ -230,20 +230,14 @@ emerging Domains.
 
 ### PR
 
-[`/pr`][35] opens a PR, but leaves the description to you. It briefs you on
-what changed, suggests a title in the repo's style, and then waits for you to
-write the description. Once you do, it proofreads it lightly and opens the PR
-after you sign off on the exact text.
-
-`/pr --auto` is for when nobody's around. It opens a draft PR and tucks
-everything it wrote into a collapsed block named for the model, the way
-[Simon Willison does][willison]: one plain-English paragraph on why, then a
-before-and-after picture drawn the `/visualize` way. Nothing about what was
-tested; that's assumed. Risks, tradeoffs, and open questions go up as inline
-comments on the lines they're about, in plain English, with a picture of their
-own when the concern has a shape. You write your own opener above the block
-before marking it ready. Off GitHub, it replies with the title, body, and notes
-instead.
+[`/pr`][35] opens a draft PR and tucks everything it wrote into a collapsed
+block named for the model, the way [Simon Willison does][willison]: one plain-
+English paragraph on why, then a before-and-after picture drawn the
+`/visualize` way. Nothing about what was tested; that's assumed. Risks,
+tradeoffs, and open questions go up as inline comments on the lines they're
+about, in plain English, with a picture of their own when the concern has a
+shape. You write your own opener above the block before marking it ready. Off
+GitHub, it replies with the title, body, and notes instead.
 
 [willison]: https://simonwillison.net/2026/Nov/9/details-summary/
 
@@ -251,7 +245,7 @@ It doesn't take or host screenshots. Pass image URLs you've already uploaded
 with `--screenshots`, and it embeds them in the body:
 
 ```
-/pr --auto --screenshots https://example.com/orders-before.png https://example.com/orders-after.png
+/pr --screenshots https://example.com/orders-before.png https://example.com/orders-after.png
 ```
 
 ### Risk score

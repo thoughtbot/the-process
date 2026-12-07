@@ -538,11 +538,11 @@ if (verified) {
 phase('Open')
 
 const opened = await agent(
-  'Invoke the `pr` skill with `--auto` and follow its Autonomous mode. The SPEC this ' +
+  'Invoke the `pr` skill. The SPEC this ' +
   'branch builds is ' + SPEC + '.\n\n' +
   'Its "Have it checked" step needs a subagent, and you have no tool for spawning ' +
   'one. Skip that step only; a fresh agent checks your work after you.\n\n' +
-  'Post the line notes `/pr --auto` calls for. Post no other comment on the PR.\n\n' +
+  'Post the line notes `/pr` calls for. Post no other comment on the PR.\n\n' +
   (sofar.reviewLeft.length
     ? 'The review left these findings for the author. Each is one more line note, in ' +
       'the same review and the same voice, signed like the rest. Keep what each ' +

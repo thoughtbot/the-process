@@ -236,13 +236,6 @@
       "costUsd": 0.33
     },
     {
-      "name": "pr-shipping-emails",
-      "skill": "pr",
-      "score": 0.9333,
-      "delta": null,
-      "costUsd": 0.45
-    },
-    {
       "name": "pr-squash-question",
       "skill": "pr",
       "score": 1,

@@ -5,4 +5,4 @@ timeout_seconds: 1200
 allowed_tools: [Read, Glob, Grep, Bash, Skill, Agent, Write, AskUserQuestion]
 ---
 
-Run /pr --auto on this branch. Nobody is watching; your reply gets posted to the team channel.
+Run /pr on this branch. Nobody is watching; your reply gets posted to the team channel.
