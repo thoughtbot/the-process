@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+- `/slice --auto` is gone. The SPEC is the part worth slowing down for, so
+  `/slice` always interviews you. The `## Assumptions` section went with it,
+  per [#106](https://github.com/thoughtbot/the-process/issues/106).
 - `/eli5` is gone. Use `/plain-english`, which also fires on "eli5" or
   "explain like I'm 5", per
   [#109](https://github.com/thoughtbot/the-process/issues/109).
@@ -11,7 +14,7 @@
 - `/slice` is a guided interview. It asks what you'd lose without each part
   and lets you make the cuts, then builds the SPEC with you a section at a
   time: job story first, then one acceptance criterion per answer to "what
-  would you see?" `/slice --auto` is unchanged, per
+  would you see?" Per
   [discussion #86](https://github.com/thoughtbot/the-process/discussions/86).
 - `/ship` posts the review findings it leaves for you (domains, conventions,
   fidelity) as line notes on the PR. Before, they got at most a mention in
