@@ -322,9 +322,9 @@
     {
       "name": "build-slice-invoice-due-dates",
       "skill": "build-slice",
-      "score": 0.9111,
+      "score": 1,
       "delta": null,
-      "costUsd": 4.89
+      "costUsd": 5
     },
     {
       "name": "build-slice-ledgerly-api-key",
