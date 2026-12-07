@@ -329,9 +329,9 @@
     {
       "name": "ship-invoice-due-dates",
       "skill": "ship",
-      "score": 0.881,
-      "delta": 0.2381,
-      "costUsd": 11.82
+      "score": 0.9762,
+      "delta": 0.3571,
+      "costUsd": 12.26
     },
     {
       "name": "ship-ledgerly-api-key",
