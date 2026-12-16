@@ -12,6 +12,7 @@ Every item assumes a stack that can have it. Work out the language, the storage,
 - **Split write** — two writes that must both land, with nothing making them one operation.
 - **Read-then-write gap** — state read, decided on, then written, with room for another actor in between.
 - **Shared mutable state** — reached from two paths that can be inside it at once. Threads, tasks, jobs, a second process, whatever this stack has.
+- **Mutation of a shared value** — a default, a constant, or a cached or memoized object changed in place, so one caller's change leaks into every caller after it. `<<` on a default string, `push` onto a class-level array, editing a hash handed back from a cache. The tell is an in-place method on something the code didn't just create.
 - **Flipped condition** — a negation, a boolean operator, or a comparison against the wrong variable. Reads fine, which is why it survives; catch it by tracing one concrete input through the branch.
 - **Wrong test** — an assertion on the wrong value, a test that passes vacuously, a boundary the new tests skip. The tell is a test that would still pass with the bug in place.
 
@@ -28,4 +29,5 @@ Every item assumes a stack that can have it. Work out the language, the storage,
 - **Missing authorization** — the handler knows who the caller is and never checks that this record is theirs. Authentication present, ownership unchecked.
 - **Secret in the wrong place** — a key, token, or password in source, a log line, an error message, a fixture, a URL.
 - **Overexposure** — a response, log, or error carrying more of an object than the caller should see. A new field on whatever serializes it is the usual arrival.
+- **Unsafe deserialization** — untrusted bytes turned into objects by a deserializer that can build any type it's told to: native object serialization, YAML or JSON with type tags, a raw generic collection filled from a request. Safe loaders and schemas exist in every stack; the tell is the one that isn't used.
 - **Weakened check** — a validation, filter, expiry, or comparison the change loosens or deletes.
