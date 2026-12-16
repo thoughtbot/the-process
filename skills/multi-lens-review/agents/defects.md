@@ -26,6 +26,8 @@ The same goes for a trigger you couldn't confirm in this repo. If the exploit ne
 
 What the change introduced, and what it broke in code that was working. A pre-existing bug counts if the change makes it reachable, hotter, or worse — say that's what it is, so the author knows it isn't their new line, and keep the recommendation proportionate: a fix sprawling well past the changed files and their neighbors is a finding to report, not one to hand over as a patch.
 
+A defect in code nothing calls yet is still a defect. New code is usually written for a caller that's coming in the next change, and "no caller in this diff" is the moment the bug is cheapest to fix. Report it at full weight and say no caller exists yet, so the author can decide. Don't lower your confidence because you couldn't find a caller, and before you write that there isn't one, search for it — a caller you missed turns a hedged finding into a crash on every call.
+
 Read past the diff before reporting. Half of what looks like a missing check is a check one layer up — find the caller and the callee first. Whatever the language, the type checker, or the linter already catches is free, so skip it.
 
 ## Tools
