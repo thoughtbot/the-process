@@ -2,7 +2,7 @@
 
 Trust the process
 
-[![skills.sh](https://skills.sh/b/thoughtbot/rails-consultant)](https://skills.sh/thoughtbot/rails-consultant)
+[![skills.sh](https://skills.sh/b/thoughtbot/the-process)](https://skills.sh/thoughtbot/the-process)
 
 This is a simple set of skills optimized for general-purpose software
 development across tech stacks.
@@ -125,8 +125,8 @@ claude plugin eval . --case 'slice-*' --scaffold --max-cost-usd 10 --allow-tools
 - Most skills need `--allow-tools Write Bash`. `/build-slice` also needs `Edit
 Workflow`. `/ask-claude` needs `"WebFetch(domain:code.claude.com)"
 "WebFetch(domain:platform.claude.com)"` instead.
-- Each skill's baseline scores are in its "Add evals for" PR, listed in
-  [discussion #71][42].
+- Baseline scores are in [`evals/baselines/`][42], one file per model. Some
+  cases don't have one yet, per [#122][48].
 - Every run is billed to your account, from about $0.10 for a question that
   shouldn't trigger a skill to about $2.40 for a `/build-slice` run.
 - The CLI needs its own login, even inside the desktop app: `claude auth login`.
@@ -416,9 +416,10 @@ We are [available for hire][hire].
 [38]: #ask-claude
 [39]: skills/ask-claude/SKILL.md
 [40]: https://code.claude.com/docs/en/plugin-evals
-[42]: https://github.com/stevepolitodesign/skills/discussions/71
+[42]: evals/baselines
 [43]: skills/risk-score/SKILL.md
 [44]: #visualize
 [45]: skills/visualize/SKILL.md
 [46]: #architecture
 [47]: skills/architecture/SKILL.md
+[48]: https://github.com/thoughtbot/the-process/issues/122
