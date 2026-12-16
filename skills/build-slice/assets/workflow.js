@@ -641,11 +641,10 @@ if (sofar.preparatorySha) {
     sofar.preparatorySha + '. Everything after it is the feature. Open the refactor ' +
     'as its own draft PR, so the feature PR can stack on it.\n\n' +
     'Note the current branch. Create a branch named after it with `-prep` on the end, ' +
-    'at ' + sofar.preparatorySha + ', and check it out. Invoke the `pr` skill with ' +
-    '`--auto` and follow its Autonomous mode; it pushes and opens the PR against the ' +
-    'repo\'s default branch. Its "Have it checked" step needs a subagent you do not ' +
-    'have: skip that step only. Then check the original branch back out, whatever ' +
-    'happened.\n\n' +
+    'at ' + sofar.preparatorySha + ', and check it out. Invoke the `pr` skill; it ' +
+    'pushes and opens the PR against the repo\'s default branch. Its "Have it checked" ' +
+    'step needs a subagent you do not have: skip that step only. Then check the ' +
+    'original branch back out, whatever happened.\n\n' +
     'The PR changes no behavior, so its description says what it makes room for: ' +
     'the SPEC is ' + SPEC + '. No issue link; the feature PR closes the issue.\n\n' +
     ARTIFACTS + ' They are not the uncommitted changes the skill stops for.\n\n' +

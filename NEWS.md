@@ -1,6 +1,6 @@
 ## [Unreleased]
 
-- `/ship` makes preparatory refactors it used to skip. It runs
+- `/build-slice` makes preparatory refactors it used to skip. It runs
   `/preparatory-refactor`'s three code searches itself instead of skimming,
   makes a move when it cuts the files the feature touches rather than when it
   scores 80, and writes tests that pin today's behavior before refactoring code
