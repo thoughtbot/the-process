@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+- `/ship` is now `/build-slice`. Claude Code has its own `/ship`, and it
+  refuses to load a personal or project skill with that name, per
+  [#90](https://github.com/thoughtbot/the-process/issues/90).
 - `/domain-model` no longer fires on plain Rails modeling questions, like
   STI versus a polymorphic association. It answered those with an interview
   about your business, per
@@ -26,8 +29,8 @@
   is the mode that waited for you to write the description. Write your own
   opener above its block instead, per
   [#105](https://github.com/thoughtbot/the-process/issues/105).
-- `/ship` takes one readability pass after the review, as its own commit:
-  names, nesting, bare numbers, rules hidden in arithmetic. It may only touch
+- `/build-slice` takes one readability pass after the review, as its own
+  commit: names, nesting, bare numbers, rules hidden in arithmetic. It may only touch
   lines the feature added, grow the diff by 5 lines at most, and leave tests
   alone. The script checks that with `git diff --numstat` and a suite run, and
   undoes the commit if it doesn't hold. The PR says what happened.
@@ -36,8 +39,8 @@
   time: job story first, then one acceptance criterion per answer to "what
   would you see?" Per
   [discussion #86](https://github.com/thoughtbot/the-process/discussions/86).
-- `/ship` posts the review findings it leaves for you (domains, conventions,
-  fidelity) as line notes on the PR. Before, they got at most a mention in
+- `/build-slice` posts the review findings it leaves for you (domains,
+  conventions, fidelity) as line notes on the PR. Before, they got at most a mention in
   one terminal line, per
   [#97](https://github.com/thoughtbot/the-process/issues/97).
 - `/understand` no longer offers suggested replies or answer buttons, even when
