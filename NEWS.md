@@ -16,8 +16,7 @@
   fires on "help me understand how X works", even when X isn't built yet, per
   [#73](https://github.com/thoughtbot/the-process/issues/73).
 - `/plain-english` reads a small target itself instead of sending subagents.
-  Agents are for things too big to read whole. It also holds back file names
-  until after its everyday comparison, even the one you asked about, per
+  Agents are for things too big to read whole, per
   [#74](https://github.com/thoughtbot/the-process/issues/74).
 - `/slice --auto` is gone. The SPEC is the part worth slowing down for, so
   `/slice` always interviews you. The `## Assumptions` section went with it,

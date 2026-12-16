@@ -39,18 +39,18 @@ bigger, launch subagents in parallel (`Explore`, or `general-purpose`) and wait,
 agent per angle:
 
 - **What it's for.** What job this does for a person, who that person is, and what
-  visibly breaks if it vanishes. Tell the agent to answer without using the thing's own
-  vocabulary, or it hands back the README's first paragraph.
+  visibly breaks if it vanishes. Answer it without the thing's own vocabulary, and tell
+  an agent to do the same, or you get the README's first paragraph back.
 - **One real trace.** A single instance start to finish, in order, with the branch at
   each step and what happens when it fails — real route, real config value, a row from
   seeds or fixtures, a real filename, cited `file:line`. This is what step 4 draws.
 - **The words.** Every term a newcomer would bounce off, and what each means _in this
   repo_, which is usually narrower than in general.
 
-Tell each that "I couldn't find a real example" is an acceptable answer, or an agent
-with no way to come back empty manufactures one that reads exactly like a real one. If
-the trace does come back empty, say so in the explanation — a gap you name costs less
-than a plausible value you filled it with.
+"I couldn't find a real example" is an acceptable answer, from you or an agent. Tell
+each agent so, since one with no way to come back empty manufactures an example that
+reads exactly like a real one. If the trace does come back empty, say so in the
+explanation — a gap you name costs less than a plausible value you filled it with.
 
 Then open the files behind the claims you're about to assert, because a citation you
 took on trust is how you confidently explain a function that doesn't exist. If you had
