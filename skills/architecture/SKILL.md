@@ -42,7 +42,7 @@ On a new project there's nothing to read, so say so and move on. Otherwise read 
 
 If the repo has data you can read, such as an export or a development database, look for rows that already break a rule. Read only, and never production.
 
-Tell the user what you found in 3 to 5 lines, before your first question. If you misread the code, this is where they catch it. No interview? Skip this, because the reply already covers it.
+Tell the user what you found in 3 to 5 lines, before your first question. If you misread the code, this is where they catch it. No interview? Skip this. What matters goes in the reply, under **Why** or **Fix first**.
 
 ### 3. The interview
 
@@ -77,49 +77,52 @@ Offer a pick with one reason when you have one, then leave the decision with the
 - It draws what the code does. You draw what was decided, including statuses the code doesn't have yet.
 - It takes its words from the code. Yours come from the user.
 
-Arrow labels are 6 words at most: "cancels, 2+ hours before". The full rule goes under **Rules**.
+Arrow labels are 6 words at most: "cancels, 2+ hours before". The full rule goes under **Rules**, so the picture needs no notes.
 
-If the path already exists, draw it twice: **Today**, then **Decided**. Leave undecided moves out of the picture and put them under **Open**.
+Draw one picture, of what was decided. Leave undecided moves out of it and put them under **Open**.
 
-Then reply in this shape. Send it as plain Markdown, not inside a code fence, or the picture won't draw.
+Then reply with this and nothing else. It starts at the `#` and ends at the last question: no intro, no notes after, no sign-off. Send it as plain Markdown, not inside a code fence, or the picture won't draw. This one is about the right size:
 
 ```
-# {The path}
-
-{One sentence: what this covers.}
+# How a customer spends a gift card
 
 {the picture}
 
 ## Rules
 
-- When {situation}, {what the person sees or gets}.
+- A card works until it's empty. It never expires.
+- If the order costs more than what's left, they pay the rest another way.
+- Two people spend the same card at once: the second sees what the first left.
+- A refund goes back on the card it came from.
 
 ## Decisions
 
-### {The question, as you'd ask it out loud}
+| Decision | Why | Enforced by |
+| --- | --- | --- |
+| Keep every spend | A balance alone can't show where $40 went | Balance is added up, never typed in |
+| Lock the card while spending | Today two checkouts can both see $25 left | Row lock |
+| Store the currency (`USD`) | Cards sell in Canada too | Required on every card |
 
-- **Decision:** {what was chosen}
-- **Why:** {the reason, and what it beat}
-- **Enforced by:** {what refuses it when someone tries}
+## Fix first
 
-## Check the data first
-
-{Per new constraint on a table that's already live: any rows you found breaking
-it, and the query that finds more. Delete this section otherwise.}
+- Card 118 is at -$12. The "never below zero" check won't go on until it's settled.
+- Not checked: cards sold before 2024. They aren't in the export.
 
 ## Open
 
-- {The question in one sentence} ({who can answer it}). {Delete this section if empty.}
+- Can a card be cashed out? (Finance)
+- Who can cancel a stolen card? (Support)
 ```
 
-**Keep it near 600 words, not counting the picture and queries.** People read this in a review, and nobody argues with a decision they skimmed.
+Leave out **Fix first** when nothing is live yet, and **Open** when nothing is.
 
-- **One sentence per line of the template.** A decision that needs a paragraph is two decisions, or it's explaining how to build it.
-- **Say each thing once.** A double booking you found goes under **Check the data first**, not also in a **Why**.
-- **Mention the cost of undoing a decision only when it's high**, as part of **Why**: "deleted bookings can't be brought back".
-- **Open holds 5 at most, one sentence each,** starting with the ones that would change a rule or a decision. Name any others together in one last line.
-- **Rules name no tables or columns.** They get carried into a SPEC, and a SPEC is about behavior. "When two people book the last spot, one is booked and the other sees that it's full" holds however it's built.
-- **Decisions are only the ones that had a real alternative.** Usually two to five. If nobody would have picked differently, it's a rule.
+**Keep it under 300 words, not counting the picture.** People read this in a review, and nobody argues with a decision they skimmed.
+
+- **Rules: 8 at most, 20 words each.** Merge the ones that say nearly the same thing. Never drop one to fit.
+- **Decisions: 5 at most, 12 words a cell.** A cell that needs more is two decisions, or it's explaining how to build it.
+- **Say each thing once.** A double booking you found goes under **Fix first**, not also in a **Why**. Something wrong in today's code goes in the **Why** of the decision that stops it. If no decision stops it, leave it out.
+- **Rules name no tables or columns.** They get carried into a SPEC, and a SPEC is about behavior. "Two members go for the last spot: one gets it, the other sees that it's full" holds however it's built.
+- **Decisions are only the ones that had a real alternative.** If nobody would have picked differently, it's a rule.
+- **No queries.** Say what to look for, and whoever builds it can write the SQL.
+- **Open: 5 at most, one short question each,** starting with the ones that would change a rule or a decision. Name any others together in one last line.
 - **It has to stand alone.** Someone who wasn't here may read it in a review. Write "a member", not "Priya", the name you made up for a question. Nothing leans on "you said", and an open question names who can answer it by role, not "you".
-
-End with one line: the rules go to `/slice`, and the decisions go to the session that builds it, because nothing was saved.

@@ -3,3 +3,4 @@ name: architecture-freeze-interview-answered
 context:
   scaffold_script: scaffold.sh
   history_file: history.jsonl
+tags: [regression]

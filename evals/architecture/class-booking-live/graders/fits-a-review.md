@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: '^[\s\S]{1,5500}$'
+pattern: '^[\s\S]{1,3000}$'
 ---

@@ -7,9 +7,9 @@
     {
       "name": "architecture-class-booking-live",
       "skill": "architecture",
-      "score": 1,
+      "score": 0.9524,
       "delta": 0.3333,
-      "costUsd": 1.41
+      "costUsd": 1.44
     },
     {
       "name": "architecture-freeze-from-domain-model",
@@ -21,9 +21,9 @@
     {
       "name": "architecture-freeze-interview-answered",
       "skill": "architecture",
-      "score": 0.9583,
+      "score": 1,
       "delta": null,
-      "costUsd": 0.85
+      "costUsd": 0.72
     },
     {
       "name": "architecture-locking-question",
