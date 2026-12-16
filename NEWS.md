@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-16
+
 - New `/architecture` skill: settle what a feature or critical path should
   allow, what must never happen, and what enforces it, before you slice it. It
   interviews you, then replies with a picture, the rules, and the decisions.
