@@ -13,7 +13,7 @@ import re
 import sys
 
 HEADER = re.compile(r"^Base directory for this skill: \S*/skills/([\w-]+)\n\n")
-ARGS = re.compile(r"^The feature, if the user passed one: `(.*)`$", re.M)
+ARGS = re.compile(r"^The \w+, if the user passed one: `(.*)`$", re.M)
 
 if len(sys.argv) < 2:
     sys.exit("Usage: bin/eval-sync-history <history.jsonl>...")
