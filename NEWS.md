@@ -62,12 +62,12 @@
 - `/slice` acceptance criteria stick to what a user sees and does. No more
   "each criterion is covered by a passing test", and no column or class
   names, per [#81](https://github.com/thoughtbot/the-process/issues/81).
-- `/pr --auto` writes a shorter description: one paragraph on why and a
+- `/pr` writes a shorter description: one paragraph on why and a
   before-and-after picture from `/visualize`, inside a collapsed `<details>`
   block whose summary names the model. Nothing about testing. Screenshots and
   the issue link stay outside the block, per
   [discussion #83](https://github.com/thoughtbot/the-process/discussions/83).
-- `/pr --auto` line notes say each concern once, in plain English, instead of a
+- `/pr` line notes say each concern once, in plain English, instead of a
   technical sentence followed by a plain version and an analogy. When a concern
   has a shape, the note draws it the way `/visualize` would, per
   [#69](https://github.com/thoughtbot/the-process/issues/69). The description
@@ -92,13 +92,16 @@
 
 - The repository is now `thoughtbot/the-process`, so the install command is
   `npx skills@latest add thoughtbot/the-process`. GitHub redirects the old URL.
-- Every skill has an eval baseline in `evals/baselines/`, from Opus 5.5 and
+- Most skills have an eval baseline in `evals/baselines/`, from Opus 5.5 and
   Sonnet 5.5 at high effort, per
-  [#71](https://github.com/thoughtbot/rails-consultant/pull/71).
+  [#71](https://github.com/thoughtbot/rails-consultant/pull/71). Newer cases
+  have no score yet, including all of `/visualize`'s, and some scores are older
+  than the skill they measure. We're tracking both in
+  [#122](https://github.com/thoughtbot/the-process/issues/122).
   `bin/eval-summary` turns a `claude plugin eval --json` result into one, and
   `bin/eval-compare` lists the cases that dropped between two of them. It exits
   1 if any case dropped by more than 0.34.
-- The 47 cases Opus 5.5 scored 1.0 on are tagged `regression`, so
+- The cases Opus 5.5 scored 1.0 on are tagged `regression`, so
   `--tag regression` reruns only those after a skill change.
 - `/ask-claude`'s eval cases moved to `evals/ask-claude/`, like every other
   skill's.
@@ -108,8 +111,6 @@
 - Merging to `main` no longer ships a release. Marketplaces pin this plugin to
   a tag, and feature pull requests stop bumping the version.
   [CONTRIBUTING.md](CONTRIBUTING.md#versioning) has the new release steps.
-- `/eli5` is now `/plain-english`. `/eli5` still works for this release and
-  points you to the new name; it goes away in the next one.
 
 ## [2.1.0] - 2026-11-06
 
