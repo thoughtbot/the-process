@@ -25,16 +25,18 @@ link, or pasted text.
 A path is the thing. A name or a word gets looked for in this repo first — manifests,
 config, `grep -ri` — since the version this codebase uses beats the general one, which
 covers ten features they'll never touch. Not here at all? Say so in one line, explain
-it in general, and skip the trace agent below; there's nothing for it to read.
+it in general, and skip the trace below; there's nothing to trace.
 
 A directory: pick its entry point and say that's what you took. Don't ask what they
 already know or what they mean to do with it — questions are what they came here to be
 spared.
 
-## 2. Send agents to read it
+## 2. Read it from three angles
 
-Launch subagents in parallel (`Explore`, or `general-purpose`) and wait. Three angles,
-one agent each:
+If the thing is a handful of files you can read whole, read them yourself and cover the
+three angles below. Agents there only add a hop between you and the code. Anything
+bigger, launch subagents in parallel (`Explore`, or `general-purpose`) and wait, one
+agent per angle:
 
 - **What it's for.** What job this does for a person, who that person is, and what
   visibly breaks if it vanishes. Tell the agent to answer without using the thing's own
@@ -62,12 +64,13 @@ Mechanism has nowhere to attach yet.
 
 **Then a simple analogy,** right after the job: one comparison from everyday life that
 a kid would follow. Keep both free of file, class and code names — even the file they
-asked about — since a path is jargon to this reader until the analogy has given it
-somewhere to land. A job queue is the ticket rail in a restaurant kitchen — the waiter
-clips the order up and walks away, and a cook pulls it down when free. Map its pieces
-onto the real ones and carry it through the drawing's values, then say where it breaks
-if the gap will bite them. One analogy, not a string of them. If they ask for no
-analogies, or for a different framing, do what they asked.
+asked about, a closing "that's what `sweeper.rb` does", or "the README says" — since
+a path is jargon to this reader until the analogy has given it somewhere to land.
+A job queue is the ticket rail in a restaurant kitchen — the waiter clips the order up
+and walks away, and a cook pulls it down when free. Map its pieces onto the real ones
+and carry it through the drawing's values, then say where it breaks if the gap will
+bite them. One analogy, not a string of them. If they ask for no analogies, or for a
+different framing, do what they asked.
 
 **Anchor the mechanism to something they already have:** elsewhere in this same repo,
 then the stack they already work in (`CLAUDE.md` and the rest of the repo say which).
@@ -98,7 +101,7 @@ Don't end on an offer of further services.
 
 ## 4. Draw it
 
-At least one drawing, every time. Plain text, in the chat, built from the trace agent's
+At least one drawing, every time. Plain text, in the chat, built from the trace's
 values. If you can't find a shape worth drawing, you don't understand it yet — go back
 to the trace rather than writing another paragraph.
 
