@@ -245,8 +245,8 @@
     {
       "name": "preparatory-refactor-discount-touches-three-totals",
       "skill": "preparatory-refactor",
-      "score": 1,
-      "delta": 0.1667,
+      "score": 0.9444,
+      "delta": 0.1111,
       "costUsd": 3.45
     },
     {
@@ -254,14 +254,14 @@
       "skill": "preparatory-refactor",
       "score": 1,
       "delta": 0,
-      "costUsd": 0.55
+      "costUsd": 0.57
     },
     {
       "name": "preparatory-refactor-one-line-validation",
       "skill": "preparatory-refactor",
       "score": 1,
-      "delta": 0.1667,
-      "costUsd": 1.97
+      "delta": 0,
+      "costUsd": 1.74
     },
     {
       "name": "risk-score-destructive-migration",
@@ -322,30 +322,44 @@
     {
       "name": "build-slice-invoice-due-dates",
       "skill": "build-slice",
-      "score": 1,
+      "score": 0.9762,
       "delta": 0.3571,
-      "costUsd": 9.99
+      "costUsd": 12.26
     },
     {
       "name": "build-slice-ledgerly-api-key",
       "skill": "build-slice",
-      "score": 1,
-      "delta": 0.5,
-      "costUsd": 3.37
+      "score": 0.9444,
+      "delta": 0.4444,
+      "costUsd": 4.6
     },
     {
       "name": "build-slice-release-phase-question",
       "skill": "build-slice",
       "score": 1,
       "delta": 0,
-      "costUsd": 0.72
+      "costUsd": 0.78
     },
     {
       "name": "build-slice-untracked-spec",
       "skill": "build-slice",
       "score": 1,
       "delta": 0.5,
-      "costUsd": 9.19
+      "costUsd": 10.67
+    },
+    {
+      "name": "build-slice-late-fee-readability",
+      "skill": "build-slice",
+      "score": 1,
+      "delta": 0.25,
+      "costUsd": 13.22
+    },
+    {
+      "name": "build-slice-reminder-amount",
+      "skill": "build-slice",
+      "score": 1,
+      "delta": 0.2,
+      "costUsd": 13.21
     },
     {
       "name": "slice-auto-invoice-export-sprawl",
