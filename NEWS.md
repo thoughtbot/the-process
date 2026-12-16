@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+- New `/architecture` skill: settle what a feature or critical path should
+  allow, what must never happen, and what enforces it, before you slice it. It
+  interviews you, then replies with a picture, the rules, and the decisions.
+  It saves nothing, per
+  [discussion #118](https://github.com/thoughtbot/the-process/discussions/118).
 - `/build-slice` makes preparatory refactors it used to skip. It runs
   `/preparatory-refactor`'s three code searches itself instead of skimming,
   makes a move when it cuts the files the feature touches rather than when it

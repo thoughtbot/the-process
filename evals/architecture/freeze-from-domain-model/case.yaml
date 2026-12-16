@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: architecture-freeze-from-domain-model
+context:
+  scaffold_script: scaffold.sh
+tags: [regression]
