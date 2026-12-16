@@ -13,7 +13,7 @@ Every item assumes a stack that can have it. Work out the language, the storage,
 - **Read-then-write gap** — state read, decided on, then written, with room for another actor in between.
 - **Shared mutable state** — reached from two paths that can be inside it at once. Threads, tasks, jobs, a second process, whatever this stack has.
 - **Flipped condition** — a negation, a boolean operator, or a comparison against the wrong variable. Reads fine, which is why it survives; catch it by tracing one concrete input through the branch.
-- **Wrong test** — an assertion on the wrong value, a test that passes vacuously, a boundary the new tests skip. The tell is a test that would still pass with the bug in place.
+- **Wrong test** — an assertion on the wrong value, a test that passes vacuously, a boundary the new tests skip. The tell is a test that would still pass with the bug in place. A common one is an equality assertion on objects whose equality only compares an ID or a type, so any two of them match and the test proves nothing about the fields that changed.
 
 ## Performance
 
