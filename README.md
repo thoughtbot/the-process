@@ -60,6 +60,9 @@ of **new sessions** when building out a feature from start to finish.
      change it.
    - Use [`/visualize`][44] to draw how a flow works for someone who doesn't
      read code, such as product or support.
+   - Then use [`/architecture`][46] on a path where a lot can go wrong, like
+     booking or checkout, to settle its rules before you slice it. Run it once
+     per path. One path can become several slices.
 1. First, use [`/slice`][2] to come up with the simplest possible thing to ship
    that adds value.
    - Use [`/understand`][25] and/or [`/plain-english`][28] to reinforce your
@@ -142,6 +145,14 @@ Workflow`. `/ask-claude` needs `"WebFetch(domain:code.claude.com)"
   `--allow-tools Bash Write Edit Agent`.
 
 ## Reference
+
+### Architecture
+
+[`/architecture`][47] interviews you about what a feature or critical path
+should allow, like whether a member who owes money can freeze their membership,
+then replies with a picture, the rules, and the decisions. It saves nothing.
+
+Intended to be run after `/domain-model`, but before `/slice`.
 
 ### Ask Claude
 
@@ -409,3 +420,5 @@ We are [available for hire][hire].
 [43]: skills/risk-score/SKILL.md
 [44]: #visualize
 [45]: skills/visualize/SKILL.md
+[46]: #architecture
+[47]: skills/architecture/SKILL.md
