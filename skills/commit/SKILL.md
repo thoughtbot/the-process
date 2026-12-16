@@ -8,7 +8,7 @@ argument-hint: "[optional context to fold into the messages]"
 
 The history is the audit log for what an agent did. Months from now someone runs
 `git blame` on a line nobody remembers writing, and the commit message is the only
-record of why it's there. Inside `/ship` it matters sooner: the `/diff-explainer`
+record of why it's there. Inside `/build-slice` it matters sooner: the `/diff-explainer`
 step never saw the session that wrote the code. It gets the SPEC, the step reports,
 and these commits, and it won't annotate a decision nobody wrote down.
 

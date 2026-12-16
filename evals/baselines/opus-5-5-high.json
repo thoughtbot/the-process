@@ -320,29 +320,29 @@
       "costUsd": 1.04
     },
     {
-      "name": "ship-invoice-due-dates",
-      "skill": "ship",
+      "name": "build-slice-invoice-due-dates",
+      "skill": "build-slice",
       "score": 1,
       "delta": 0.3571,
       "costUsd": 9.99
     },
     {
-      "name": "ship-ledgerly-api-key",
-      "skill": "ship",
+      "name": "build-slice-ledgerly-api-key",
+      "skill": "build-slice",
       "score": 1,
       "delta": 0.5,
       "costUsd": 3.37
     },
     {
-      "name": "ship-release-phase-question",
-      "skill": "ship",
+      "name": "build-slice-release-phase-question",
+      "skill": "build-slice",
       "score": 1,
       "delta": 0,
       "costUsd": 0.72
     },
     {
-      "name": "ship-untracked-spec",
-      "skill": "ship",
+      "name": "build-slice-untracked-spec",
+      "skill": "build-slice",
       "score": 1,
       "delta": 0.5,
       "costUsd": 9.19
