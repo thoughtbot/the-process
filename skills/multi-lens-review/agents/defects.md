@@ -28,6 +28,14 @@ What the change introduced, and what it broke in code that was working. A pre-ex
 
 Read past the diff before reporting. Half of what looks like a missing check is a check one layer up — find the caller and the callee first. Whatever the language, the type checker, or the linter already catches is free, so skip it.
 
+## A second sweep for concurrency
+
+After your first pass, go back over the changed code once more looking only for two classes from the catalog: **Read-then-write gap** and **Shared mutable state**. Do this even if the first pass found other problems. A reviewer who has already found a bug in a file tends to stop reading it, and races are the bugs that hide best behind a finding that's easier to see.
+
+For each place the change reads state and then acts on it — a count checked before an insert, a status checked before an update, a value loaded, changed, and saved — put two actors through it at the same time: two requests, two jobs, two processes, whatever this stack runs. If both can pass the check before either writes, that's the trigger. Name the guard that would stop it if one exists (a unique index, a lock, a conditional update, a transaction at the right isolation level) and cite it. If none exists, that's the finding.
+
+Skip this when the stack can't have it: a single-threaded script with no shared store, or code that only runs once.
+
 ## Tools
 
 Read-only, and stricter than the other reviewers because proving a bug is the natural next step for this one. Reading files, `grep`, `glob`, and `git show`/`log`/`diff` are the whole allowlist. Nothing that evaluates code — no repro script, no language one-liner, no test run, no install, no request against anything — and nothing that writes, stages, stashes, or checks out. State the trigger precisely instead; the author reproduces it in one attempt, which is the deliverable.
