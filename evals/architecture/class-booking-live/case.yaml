@@ -2,3 +2,4 @@ schema_version: "1.1"
 name: architecture-class-booking-live
 context:
   scaffold_script: scaffold.sh
+tags: [regression]

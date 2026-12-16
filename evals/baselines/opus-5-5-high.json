@@ -5,6 +5,34 @@
   "costUsd": 107.76,
   "cases": [
     {
+      "name": "architecture-class-booking-live",
+      "skill": "architecture",
+      "score": 1,
+      "delta": 0.3333,
+      "costUsd": 1.41
+    },
+    {
+      "name": "architecture-freeze-from-domain-model",
+      "skill": "architecture",
+      "score": 1,
+      "delta": 0,
+      "costUsd": 1.08
+    },
+    {
+      "name": "architecture-freeze-interview-answered",
+      "skill": "architecture",
+      "score": 0.9583,
+      "delta": null,
+      "costUsd": 0.85
+    },
+    {
+      "name": "architecture-locking-question",
+      "skill": "architecture",
+      "score": 1,
+      "delta": 0,
+      "costUsd": 0.66
+    },
+    {
       "name": "rubocop-every-edit",
       "skill": "ask-claude",
       "score": 1,
