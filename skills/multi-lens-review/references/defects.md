@@ -8,7 +8,7 @@ Every item assumes a stack that can have it. Work out the language, the storage,
 
 - **Boundary** — empty collection, single element, zero, negative, the last index. Off-by-one in a slice, a range, or a loop bound.
 - **Absent value** — something that can be missing, used as if it can't. Follow it to where it's produced, not to where the diff assumes it.
-- **Swallowed failure** — a caught error that logs and continues, a return value nobody checks, a fallback that substitutes a wrong answer for an error.
+- **Swallowed failure** — a caught error that logs and continues, a return value nobody checks, a fallback that substitutes a wrong answer for an error, a default filled in for a value that has to be present, a `raise` turned into a return.
 - **Split write** — two writes that must both land, with nothing making them one operation.
 - **Read-then-write gap** — state read, decided on, then written, with room for another actor in between.
 - **Shared mutable state** — reached from two paths that can be inside it at once. Threads, tasks, jobs, a second process, whatever this stack has.

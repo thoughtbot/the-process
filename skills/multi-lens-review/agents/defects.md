@@ -28,6 +28,18 @@ What the change introduced, and what it broke in code that was working. A pre-ex
 
 Read past the diff before reporting. Half of what looks like a missing check is a check one layer up — find the caller and the callee first. Whatever the language, the type checker, or the linter already catches is free, so skip it.
 
+## A second sweep for hidden failures
+
+After your first pass, go back over the changed code once more looking only for **Swallowed failure**. Do this even if the first pass found other problems. These are short edits that read as tidying up, so they slip past a reader who is following the main change.
+
+Check three kinds of edit the diff makes:
+
+- A rescue, catch, or except that's added or widened.
+- A default supplied for a value that has to be there, such as `fetch(key, {})`, `|| []`, `?? null`, or `.get(key, default)`.
+- A `raise` or `throw` that's removed or turned into a return.
+
+For each one, run the path where it fires: the value is missing, the call fails, the input is malformed. If the code then carries on and reports success, writes data, grants access, or lets a test pass that's meant to fail, that's the finding. Name the input that takes the path and what the caller sees. If the default or rescue is right, a caller or spec will say so. Cite it and move on.
+
 ## Tools
 
 Read-only, and stricter than the other reviewers because proving a bug is the natural next step for this one. Reading files, `grep`, `glob`, and `git show`/`log`/`diff` are the whole allowlist. Nothing that evaluates code — no repro script, no language one-liner, no test run, no install, no request against anything — and nothing that writes, stages, stashes, or checks out. State the trigger precisely instead; the author reproduces it in one attempt, which is the deliverable.
